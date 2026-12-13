@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="app-version" content="15-goals">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16130e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Full Body — Your Program</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#16130e;
+  --surface:#211c14;
+  --surface-2:#2b251a;
+  --line:#4a4130;
+  --text:#f5f0e4;
+  --text-soft:#ded5c1;
+  --muted:#c9bda2;
+  --accent:#f0ab3c;
+  --accent-ink:#1a1508;
+  --ok:#8ed176;
+  --danger:#e07a52;
+  --radius:14px;
+  --font-display:"Bebas Neue", "Arial Narrow", sans-serif;
+  --font-body:"Barlow", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:17px;
+  line-height:1.6;
+  min-height:100dvh;
+  -webkit-font-smoothing:antialiased;
+}
+button{
+  font-family:inherit;
+  cursor:pointer;
+  border:none;
+  background:none;
+  color:inherit;
+}
+button:focus-visible, a:focus-visible{
+  outline:3px solid var(--accent);
+  outline-offset:2px;
+  border-radius:6px;
+}
+/* ---------- motion (fast, transform/opacity only) ---------- */
+@keyframes screenIn{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:none}
+}
+.wrap{animation:screenIn 180ms cubic-bezier(.2,.7,.3,1) both}
+@keyframes drawCheck{
+  from{stroke-dashoffset:60}
+  to{stroke-dashoffset:0}
+}
+.finish-mark svg path{
+  stroke-dasharray:60;
+  animation:drawCheck .5s cubic-bezier(.65,0,.35,1) .15s both;
+}
+@media (prefers-reduced-motion: reduce){
+  /* remove the motion, keep the meaning: fades stay, nothing moves */
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;scroll-behavior:auto !important}
+  .wrap{animation:none}
+  .finish-mark svg path{animation:none;stroke-dasharray:none}
+  .ring .bar{transition:none}
+  button, .vid-btn, .workout-card, .rest-opt{transition-duration:.01ms !important}
+}
+
+/* ---------- shared ---------- */
+.screen{min-height:100dvh;display:flex;flex-direction:column}
+.wrap{width:100%;max-width:640px;margin:0 auto;padding:0 20px calc(24px + env(safe-area-inset-bottom));flex:1}
+.topbar{
+  display:flex;align-items:center;gap:14px;
+  padding:calc(14px + env(safe-area-inset-top)) 20px 14px;
+  position:sticky;top:0;z-index:10;
+  background:linear-gradient(var(--bg) 75%, transparent);
+}
+.back-btn{
+  display:flex;align-items:center;gap:6px;
+  min-height:48px;padding:0 18px 0 14px;
+  border:1px solid var(--line);border-radius:999px;
+  color:var(--text-soft);font-size:16px;font-weight:600;
+  transition:color .15s ease, border-color .15s ease;
+}
+.back-btn:active{border-color:var(--accent);color:var(--accent)}
+.kicker{
+  font-family:var(--font-display);
+  letter-spacing:.14em;
+  font-size:15px;
+  color:var(--accent);
+  text-transform:uppercase;
+}
+h1,h2{font-family:var(--font-display);font-weight:400;line-height:1.02;letter-spacing:.01em}
+.big-title{font-size:clamp(56px,17vw,96px)}
+.sub{color:var(--text-soft);font-size:17px}
+
+/* ---------- home ---------- */
+.hero{padding:calc(28px + env(safe-area-inset-top)) 0 8px}
+.hero .big-title{margin:6px 0 4px}
+.hero .sub{max-width:42ch}
+.phase-switch{
+  display:grid;grid-template-columns:1fr 1fr;gap:6px;
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:999px;padding:6px;margin:26px 0 18px;
+}
+.phase-switch button{
+  min-height:48px;border-radius:999px;
+  font-family:var(--font-display);font-size:22px;letter-spacing:.08em;
+  color:var(--muted);
+  transition:background .15s ease,color .15s ease;
+}
+.phase-switch button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.workout-list{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.workout-card{
+  display:flex;align-items:center;gap:16px;width:100%;text-align:left;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 18px;min-height:72px;
+  transition:border-color .15s ease, transform .15s ease;
+}
+.workout-card:active{transform:scale(.985);border-color:var(--accent)}
+.workout-num{
+  font-family:var(--font-display);font-size:44px;line-height:1;
+  color:var(--accent);min-width:44px;text-align:center;
+}
+.workout-meta{flex:1}
+.workout-name{font-weight:700;font-size:19px;line-height:1.25}
+.workout-sub{color:var(--text-soft);font-size:15px}
+.chev{color:var(--muted);flex-shrink:0}
+.note{
+  margin-top:22px;padding:16px 18px;
+  border-left:3px solid var(--accent);
+  background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;
+  color:var(--text-soft);font-size:16px;
+}
+.note strong{color:var(--text)}
+.gear{margin-top:14px;color:var(--text-soft);font-size:16px;padding:0 4px}
+.gear b{color:var(--text);font-weight:600}
+
+/* ---------- extras (mobility & stretching) — green = recover ---------- */
+.extra-card:active{border-color:var(--ok)}
+.extra-num{color:var(--ok)}
+.extra-badge{color:var(--ok);border-color:var(--ok);border-style:dashed;font-size:13px}
+.ex-muscles{display:block;margin-top:3px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.note-green{border-left-color:var(--ok)}
+
+/* ---------- goals (zero to hero) ---------- */
+.goal-lvl{border-left:3px solid var(--line)}
+.goal-lvl.lvl-cur{border-color:var(--ok);border-left-color:var(--ok)}
+.lvl-state{
+  flex-shrink:0;font-family:var(--font-display);font-size:13px;letter-spacing:.08em;
+  text-transform:uppercase;padding:5px 10px 3px;border-radius:999px;
+  border:1px solid var(--line);color:var(--muted);white-space:nowrap;
+}
+.lvl-state.done{color:var(--ok);border-color:var(--ok)}
+.lvl-state.cur{color:var(--accent-ink);background:var(--ok);border-color:var(--ok)}
+.goal-ex{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.goal-ex .ex-badge{min-width:46px;font-size:15px}
+.goal-up{
+  margin-top:14px;padding:10px 12px;border-left:3px solid var(--ok);
+  background:var(--surface-2);border-radius:0 10px 10px 0;
+  color:var(--text-soft);font-size:16px;line-height:1.45;
+}
+.goal-lvl .done-btn{margin-top:14px;min-height:60px;font-size:25px}
+.goal-lvl .ghost-btn{margin-top:14px;width:100%}
+
+/* ---------- workout calendar (GitHub style) ---------- */
+.cal-section{
+  margin-top:26px;padding:16px 16px 14px;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+}
+.cal-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.cal-count{color:var(--text-soft);font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.week-row{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.week-cell{
+  aspect-ratio:1;min-width:0;border-radius:8px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+}
+.week-cell.today{outline:2px solid var(--accent);outline-offset:2px}
+.wc-day{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.wc-check{font-size:15px;line-height:1;font-weight:700;min-height:15px;color:transparent}
+.week-cell.hit .wc-day{color:inherit}
+.week-cell.hit{color:#f2f8ee}
+.week-cell.hit .wc-check{color:inherit}
+.week-cell.lv3{color:#12200f}
+.week-cell.lv3 .wc-day{color:inherit}
+.hg-grid{
+  display:grid;grid-template-rows:repeat(7,1fr);
+  grid-auto-flow:column;grid-auto-columns:1fr;
+  gap:3px;margin-top:16px;
+}
+.hg-cell{aspect-ratio:1;min-width:0;border-radius:2px;display:block}
+.hg-legend{
+  margin-top:10px;display:flex;align-items:center;justify-content:flex-end;gap:4px;
+  color:var(--muted);font-size:12px;
+}
+.hg-legend .lg{width:11px;height:11px;border-radius:2px;display:inline-block}
+
+/* ---------- habit: today bar, day chips, streak ---------- */
+.today-bar{
+  margin-top:18px;padding:14px 16px;
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--surface);color:var(--text-soft);font-size:17px;text-align:center;line-height:1.4;
+}
+.today-bar b{color:var(--text)}
+.today-bar.tb-go{border-color:var(--ok);color:var(--text)}
+.today-bar.tb-go b{color:var(--ok)}
+.next-tag{
+  font-family:var(--font-display);font-size:14px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent-ink);background:var(--accent);border-radius:999px;padding:4px 12px;flex-shrink:0;
+}
+.days-row{display:flex;align-items:center;gap:4px;margin-top:14px;flex-wrap:wrap}
+.days-label{color:var(--muted);font-size:14px;margin-right:2px}
+.chip{
+  min-width:38px;min-height:44px;padding:6px 7px;
+  border:1px solid var(--line);border-radius:10px;
+  color:var(--text-soft);font-size:14px;font-weight:600;
+  transition:border-color .15s ease,color .15s ease,background .15s ease;
+}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip:active{border-color:var(--accent)}
+.streak-line{
+  margin-top:14px;display:flex;align-items:center;gap:8px;justify-content:center;
+  color:var(--ok);font-weight:700;font-size:16px;
+}
+.fin-week{margin-top:14px;color:var(--ok);font-weight:700;font-size:19px}
+
+/* ---------- sign a session done outside the app ---------- */
+.sign-row{margin-top:10px;text-align:center}
+.sign-btn{
+  min-height:46px;padding:8px 18px;color:var(--muted);font-size:15px;font-weight:600;
+  border:1px dashed var(--line);border-radius:999px;
+  transition:color .15s ease,border-color .15s ease;
+}
+.sign-btn:active{color:var(--accent);border-color:var(--accent)}
+.sign-panel{
+  padding:14px;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--surface);text-align:center;
+}
+.sign-q{color:var(--text-soft);font-size:16px}
+.sign-opts{display:flex;gap:10px;justify-content:center;margin-top:10px}
+.sign-opts button{
+  min-width:64px;min-height:58px;font-family:var(--font-display);font-size:28px;
+  border:1px solid var(--line);border-radius:12px;color:var(--text);
+  transition:background .12s ease,color .12s ease,border-color .12s ease;
+}
+.sign-opts button:active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+/* ---------- workout detail ---------- */
+.section-label{
+  display:flex;align-items:baseline;gap:10px;
+  margin:30px 0 10px;
+  font-family:var(--font-display);font-size:22px;letter-spacing:.1em;color:var(--accent);
+  text-transform:uppercase;
+}
+.section-label .sl-text{white-space:nowrap}
+.section-label small{font-family:var(--font-body);font-size:14px;letter-spacing:0;color:var(--text-soft);text-transform:none}
+.ex-row{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;margin-bottom:10px;
+}
+.ex-row.sup-a{border-left:3px solid var(--accent)}
+.ex-row.sup-b{border-left:3px solid var(--line)}
+.ex-head{display:flex;gap:12px;align-items:flex-start}
+.ex-badge{
+  font-family:var(--font-display);font-size:20px;line-height:1;
+  min-width:38px;height:38px;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);border-radius:10px;color:var(--muted);
+  padding-top:2px;flex-shrink:0;
+}
+.sup-a .ex-badge{color:var(--accent);border-color:var(--accent)}
+.ex-badge.wu{border-style:dashed;font-size:15px;letter-spacing:.05em}
+.ex-name{font-weight:700;font-size:19px;line-height:1.3;flex:1}
+.ex-dose{
+  margin-top:8px;font-size:18px;font-weight:700;color:var(--text);
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.ex-dose .dot{width:4px;height:4px;border-radius:50%;background:var(--muted)}
+.ex-cue{color:var(--text-soft);font-size:16px;margin-top:4px}
+.ex-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+
+/* ---------- inline form video (thumb -> iframe) ---------- */
+.vid-thumb{
+  position:relative;display:block;width:100%;margin-top:12px;
+  border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  aspect-ratio:16/9;background:var(--surface-2);padding:0;cursor:pointer;
+}
+.vid-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vid-thumb .play-badge{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:56px;height:56px;border-radius:50%;
+  background:rgba(22,19,14,.82);border:2px solid var(--accent);
+  display:flex;align-items:center;justify-content:center;color:var(--accent);
+  transition:transform .15s ease, background .15s ease;
+}
+.vid-thumb:active .play-badge{transform:translate(-50%,-50%) scale(.92);background:var(--accent);color:var(--accent-ink)}
+.vid-thumb:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.vid-thumb.compact{max-width:240px;margin-top:10px}
+.vid-thumb.compact .play-badge{width:44px;height:44px}
+.vid-frame{display:block;width:100%;margin-top:12px;aspect-ratio:16/9;border:0;border-radius:12px;background:var(--surface-2)}
+.vid-frame.compact{max-width:240px}
+.vid-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  min-height:48px;padding:8px 18px;
+  border:1px solid var(--line);border-radius:999px;
+  color:var(--accent);font-size:15px;font-weight:700;text-decoration:none;
+  transition:border-color .15s ease, background .15s ease;
+}
+.vid-btn:active{border-color:var(--accent);background:var(--surface-2)}
+.vid-btn-lg{margin-top:20px;font-size:17px;min-height:56px;padding:10px 24px;align-self:flex-start}
+.swap-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  min-height:48px;padding:8px 16px;
+  border:1px dashed var(--line);border-radius:999px;
+  color:var(--text-soft);font-size:15px;font-weight:600;
+  transition:color .15s ease,border-color .15s ease;
+}
+.swap-btn:active{color:var(--accent);border-color:var(--accent)}
+.pair-rest{color:var(--text-soft);font-size:15px;padding:2px 6px 10px;display:flex;align-items:center;gap:7px}
+.start-bar{
+  position:sticky;bottom:0;padding:14px 20px calc(14px + env(safe-area-inset-bottom));
+  background:linear-gradient(transparent, var(--bg) 40%);
+}
+.cta{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;min-height:60px;
+  background:var(--accent);color:var(--accent-ink);
+  font-family:var(--font-display);font-size:26px;letter-spacing:.1em;
+  border-radius:var(--radius);
+  transition:transform .12s ease, filter .15s ease;
+}
+.cta:active{transform:scale(.98);filter:brightness(1.08)}
+
+/* ---------- guided ---------- */
+.guided{justify-content:space-between;display:flex;flex-direction:column}
+.guided-top{padding-top:calc(18px + env(safe-area-inset-top))}
+.progress-rail{display:flex;gap:5px;margin:14px 0 6px}
+.progress-rail span{
+  height:6px;flex:1;border-radius:99px;background:var(--surface-2);
+  transition:background .2s ease;
+}
+.progress-rail span.done{background:var(--accent)}
+.guided-mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:18px 0}
+.g-kicker{font-family:var(--font-display);letter-spacing:.16em;color:var(--accent);font-size:19px;text-transform:uppercase}
+.g-name{
+  font-family:var(--font-display);font-weight:400;
+  font-size:clamp(46px,12.5vw,76px);line-height:1;letter-spacing:.01em;
+  margin:10px 0 14px;
+}
+.g-dose{
+  font-size:clamp(24px,6.5vw,32px);font-weight:700;line-height:1.3;
+}
+.g-set{
+  display:inline-block;margin-top:14px;
+  font-family:var(--font-display);font-size:23px;letter-spacing:.12em;
+  color:var(--accent);border:2px solid var(--accent);border-radius:999px;
+  padding:8px 20px;
+}
+.g-cue{margin-top:18px;color:var(--text-soft);font-size:19px;max-width:36ch}
+.g-ex{margin-top:18px}
+.g-ex-head{display:flex;gap:14px;align-items:center}
+.g-ex .ex-badge{min-width:48px;height:48px;font-size:24px;border-width:2px}
+.g-ex .ex-badge.on{color:var(--accent);border-color:var(--accent)}
+.g-ex-name{font-weight:700;font-size:clamp(22px,6vw,28px);line-height:1.2;flex:1}
+.g-ex-dose{margin-top:8px;font-size:clamp(19px,5vw,23px);font-weight:700}
+.g-ex .vid-btn{margin-top:10px}
+.g-then{
+  display:flex;align-items:center;gap:14px;margin:16px 0 0;
+  color:var(--text-soft);font-family:var(--font-display);font-size:19px;letter-spacing:.14em;text-transform:uppercase;
+}
+.g-then::before,.g-then::after{content:"";height:1px;flex:1;background:var(--line)}
+.g-next{margin-top:8px;color:var(--muted);font-size:14px}
+.guided-actions{display:flex;flex-direction:column;gap:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.done-btn{
+  min-height:68px;width:100%;
+  background:var(--accent);color:var(--accent-ink);
+  font-family:var(--font-display);font-size:30px;letter-spacing:.12em;
+  border-radius:var(--radius);
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  transition:transform .12s ease, filter .15s ease;
+}
+.done-btn:active{transform:scale(.98);filter:brightness(1.08)}
+.ghost-btn{
+  min-height:52px;color:var(--text-soft);font-size:16px;font-weight:600;
+  border:1px solid var(--line);border-radius:999px;
+  transition:color .15s ease,border-color .15s ease;
+}
+.ghost-btn:active{color:var(--accent);border-color:var(--accent)}
+
+/* ---------- rest timer ---------- */
+.rest-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px 0}
+.rest-label{font-family:var(--font-display);letter-spacing:.16em;color:var(--ok);font-size:20px;text-transform:uppercase}
+.rest-options{display:flex;gap:12px;justify-content:center;margin:4px 0 18px}
+.rest-opt{
+  min-height:52px;padding:8px 26px;
+  border:2px solid var(--line);border-radius:999px;
+  font-family:var(--font-display);font-size:24px;letter-spacing:.08em;
+  color:var(--text-soft);
+  transition:border-color .15s ease,color .15s ease,background .15s ease;
+}
+.rest-opt.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.rest-opt:active{border-color:var(--accent)}
+.ring{position:relative;width:min(68vw,260px);height:min(68vw,260px);margin:22px 0}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .track{stroke:var(--surface-2)}
+.ring .bar{stroke:var(--ok);transition:stroke-dashoffset .5s linear}
+.ring-time{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:clamp(64px,20vw,88px);
+  font-variant-numeric:tabular-nums;
+}
+.rest-next{color:var(--text-soft);font-size:17px;max-width:34ch}
+.rest-next b{color:var(--text);font-weight:600}
+
+/* ---------- text size toggle ---------- */
+.hero-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.textsize-btn{
+  display:flex;align-items:baseline;gap:4px;
+  min-height:48px;min-width:64px;justify-content:center;
+  border:2px solid var(--line);border-radius:12px;
+  color:var(--text-soft);
+  transition:border-color .15s ease,color .15s ease;
+}
+.textsize-btn .ts-a{font-size:16px;font-weight:700}
+.textsize-btn .ts-plus{font-size:22px;font-weight:700}
+.textsize-btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.textsize-btn:active{border-color:var(--accent)}
+
+/* ---------- big text mode (low vision) ---------- */
+.big-text body{font-size:20px}
+.big-text .sub,.big-text .note,.big-text .gear{font-size:19px}
+.big-text .workout-name{font-size:22px}
+.big-text .workout-sub{font-size:17px}
+.big-text .ex-name{font-size:22px}
+.big-text .ex-dose{font-size:21px}
+.big-text .ex-cue,.big-text .pair-rest{font-size:18px}
+.big-text .vid-btn,.big-text .swap-btn{font-size:17px;min-height:54px}
+.big-text .g-ex-name{font-size:clamp(26px,7vw,34px)}
+.big-text .g-ex-dose{font-size:clamp(23px,6vw,28px)}
+.big-text .g-kicker{font-size:22px}
+.big-text .done-btn{font-size:34px;min-height:80px}
+.big-text .ghost-btn,.big-text .back-btn{min-height:56px;font-size:18px}
+.big-text .rest-next{font-size:19px}
+.big-text .rest-opt{font-size:28px;min-height:60px}
+.big-text .wc-day{font-size:12px}
+.big-text .wc-check{font-size:17px;min-height:17px}
+.big-text .cal-count{font-size:17px}
+.big-text .hg-legend{font-size:14px}
+.big-text .today-bar{font-size:19px}
+.big-text .days-label{font-size:16px}
+.big-text .chip{min-width:48px;min-height:48px;font-size:16px}
+.big-text .streak-line{font-size:18px}
+.big-text .fin-week{font-size:21px}
+.big-text .sign-btn{font-size:17px;min-height:54px}
+.big-text .sign-q{font-size:18px}
+.big-text .sign-opts button{min-width:72px;min-height:64px;font-size:30px}
+.big-text .ex-muscles{font-size:15px}
+.big-text .lvl-state{font-size:15px}
+.big-text .goal-up{font-size:18px}
+
+/* ---------- finish ---------- */
+.finish-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:20px 0}
+.finish-mark{
+  width:84px;height:84px;margin:0 auto 18px;border-radius:50%;
+  border:2px solid var(--ok);display:flex;align-items:center;justify-content:center;
+}
+.finish-wrap h1{font-size:clamp(48px,14vw,72px);margin-bottom:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+<div id="app" class="screen"></div>
+<script src="src/main.js"></script>
+</body>
+</html>
