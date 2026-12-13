@@ -1,697 +1,596 @@
+"use strict";
 
-/* Full Body — workout companion (Phases 1 & 2)
-   Data distilled from "The Ultimate Full Body Program" (M. Callaway).
-   Videos = the official demo links embedded in the program's own charts PDF. */
-
-/* Rest options straight from the program charts — nothing invented:
-   Warm-Up & Optional: 30–60 sec · Main supersets: 1–2 min */
-const REST = { wu: [30, 60], main: [60, 120], opt: [30, 60] };
-const PROGRAM = {"1": {"label": "Phase 1", "weeks": "4–8 weeks", "workouts": [{"n": 1, "name": "Squat + Pull-Ups", "groups": [{"type": "wu", "label": "Warm-Up", "items": [{"id": "p1w1wu1", "name": "Copenhagen Plank + Weight Hold", "dose": "2–3 sets × 10–30 sec per side", "cue": "Hold the position, don't move", "vid": "https://youtube.com/shorts/S90IqTLqEIY"}, {"id": "p1w1wu2", "name": "Tall Kneeling Banded Pulses", "dose": "2–3 sets × 1–2 reps", "cue": "1 rep = 8–10 pulses up, 8–10 pulses down", "vid": "https://youtube.com/shorts/1ylO516wALA"}]}, {"type": "main", "label": "Superset 1", "items": [{"id": "p1w1a", "name": "Heel Elevated Tempo Squats", "dose": "2–4 sets × 4–8 reps", "cue": "Slow: 3 sec down, 3 sec up", "vid": "https://youtube.com/shorts/pSoCMxBDkeA", "badge": "1A"}, {"id": "p1w1b", "name": "Pull-Ups (or assisted)", "dose": "2–4 sets × 3–10 reps", "cue": "1–2 sec down, 1 sec up", "vid": "https://youtube.com/shorts/9uSP-uZDlnc", "badge": "1B"}]}, {"type": "main", "label": "Superset 2", "items": [{"id": "p1w1c", "name": "Front Foot Elevated RDL / Reverse Lunge Combo", "dose": "2–4 sets × 8–10 per leg", "cue": "1–2 sec down, 1 sec up", "vid": "https://youtube.com/shorts/8B5qkomQ1FM", "badge": "2A"}, {"id": "p1w1d", "name": "Push-Ups", "dose": "2–4 sets × 10–15 reps", "cue": "1–2 sec down, 1 sec up", "vid": "https://youtube.com/shorts/ifF6nFutypg", "badge": "2B"}]}, {"type": "main", "label": "Superset 3", "items": [{"id": "p1w1e", "name": "Reverse Nordic Curls", "dose": "2–4 sets × 8–12 reps", "cue": "Slow on the way down: 3–5 seconds", "vid": "https://youtube.com/shorts/T17NYetZq4o", "alt": {"name": "Feet Elevated Band Leg Extensions", "dose": "2–4 sets × 10–12 reps", "cue": "1–2 sec down, 1 sec up", "vid": "https://youtube.com/shorts/OCxVRCdQsh0"}, "badge": "3A"}, {"id": "p1w1f", "name": "Half Kneeling 1-Arm Bent-Over Rows", "dose": "2–4 sets × 10–12 per side", "cue": "Pause 1 sec at the top", "vid": "https://youtube.com/shorts/yr0Zh9l_OOI", "alt": {"name": "Inverted Rows", "dose": "2–4 sets × 10–12 reps", "cue": "Pause 1 sec at the top", "vid": "https://youtube.com/shorts/WfREbU0csnw"}, "badge": "3B"}]}, {"type": "opt", "label": "Optional (if you feel good)", "items": [{"id": "p1w1g", "name": "Single Leg Foot Elevated Glute Bridges + Pause", "dose": "2–4 sets × 10–12 per leg", "cue": "Pause 1 sec at the top", "vid": "https://youtube.com/shorts/eHcKm3bvjPc", "badge": "4A"}, {"id": "p1w1h", "name": "Hip Flexor Inhibited Sit-Ups", "dose": "2–4 sets × 10–20 reps", "cue": "Slow on the way down: 3–5 seconds", "vid": "https://youtube.com/shorts/F--1cxAk8E8", "badge": "4B"}]}]}, {"n": 2, "name": "Step-Up + Press", "groups": [{"type": "wu", "label": "Warm-Up", "items": [{"id": "p1w2wu1", "name": "Hollow Body + Weight Lowering", "dose": "2–3 sets × 8–12 reps", "cue": "Slow on the way down: 3–5 seconds", "vid": "https://youtube.com/shorts/WnPevi2l2Bg"}, {"id": "p1w2wu2", "name": "Band Resisted Hip Internal Rotations", "dose": "2–3 sets × 10–15 reps", "cue": "Pause 1–2 sec at the midpoint", "vid": "https://youtube.com/shorts/SbEdYzp4Pjw"}]}, {"type": "main", "label": "Superset 1", "items": [{"id": "p1w2a", "name": "Lateral Step-Up + Knee Drive", "dose": "2–4 sets × 8–12 per leg", "cue": "Pause 1 sec at the top", "vid": "https://youtube.com/shorts/uqLl3VauZA8", "badge": "1A"}, {"id": "p1w2b", "name": "Seated Overhead Presses", "dose": "2–4 sets × 10–12 reps", "cue": "1–2 sec down, 1 sec up", "vid": "https://youtube.com/shorts/mAwRc2wNCNc", "alt": {"name": "Landmine Tall Kneeling Presses + Band", "dose": "2–4 sets × 10–12 reps", "cue": "1–2 sec down, 1 sec up", "vid": "https://youtu.be/Y76k5CoYRoA"}, "badge": "1B"}]}, {"type": "main", "label": "Superset 2", "items": [{"id": "p1w2c", "name": "Eccentric Hamstring Slide-Outs", "dose": "2–4 sets × 6–10 reps", "cue": "Slow on the way down: 3–5 seconds", "vid": "https://youtube.com/shorts/vB9BQ6gN6Qk", "badge": "2A"}, {"id": "p1w2d", "name": "1-Arm Rows From Bear Crawl", "dose": "2–4 sets × 8–10 per side", "cue": "Pause 1 sec at the top", "vid": "https://youtube.com/shorts/amToLuQum1Y", "alt": {"name": "Body Supported Rows", "dose": "2–4 sets × 10–12 reps", "cue": "Pause 1 sec at the top", "vid": "https://youtube.com/shorts/4Eokmznp0kE"}, "badge": "2B"}]}, {"type": "main", "label": "Superset 3", "items": [{"id": "p1w2e", "name": "Front Foot Elevated Split Squats", "dose": "2–4 sets × 8–12 per leg", "cue": "1–2 sec down, 1 sec up", "vid": "https://youtube.com/shorts/SqNh4FYiN7M", "badge": "3A"}, {"id": "p1w2f", "name": "Alternating Floor Presses", "dose": "2–4 sets × 8–10 per side", "cue": "1–2 sec down, 1 sec up", "vid": "https://youtube.com/shorts/DKkiTpDKaPI", "alt": {"name": "Landmine Split Stance 1-Arm Presses", "dose": "2–4 sets × 8–10 per side", "cue": "1–2 sec down, 1 sec up", "vid": "https://youtu.be/4hU98-5R9qg"}, "badge": "3B"}]}, {"type": "opt", "label": "Optional (if you feel good)", "items": [{"id": "p1w2g", "name": "Kickstand Glute Bridges + Pause", "dose": "2–4 sets × 10–15 per leg", "cue": "Pause 1 sec at the top", "vid": "https://youtube.com/shorts/VrSYcJckbCQ", "badge": "4A"}, {"id": "p1w2h", "name": "Bottoms-Up Kettlebell Screwdrivers", "dose": "2–4 sets × 1–3 per side", "cue": "1 rep = 3–5 slow rotations each way", "vid": "https://youtube.com/shorts/DJ0jUPEasSI", "badge": "4B"}]}]}, {"n": 3, "name": "Deadlift + Press", "groups": [{"type": "wu", "label": "Warm-Up", "items": [{"id": "p1w3wu1", "name": "Banded Hip Abductions at the Wall", "dose": "2–3 sets × 10–15 per side", "cue": "Pause 1 sec at the top", "vid": "https://youtube.com/shorts/3593JHBiBAk"}, {"id": "p1w3wu2", "name": "Side Plank + ISO Roller Press", "dose": "2–3 sets × 10–20 sec per side", "cue": "Hold the position, don't move", "vid": "https://youtube.com/shorts/ZWUJIdC8hGY"}]}, {"type": "main", "label": "Superset 1", "items": [{"id": "p1w3a", "name": "RDLs With Band Resistance", "dose": "2–4 sets × 8–10 reps", "cue": "1–2 sec down, 1 sec up", "vid": "https://youtube.com/shorts/bzXdZlcqosU", "badge": "1A"}, {"id": "p1w3b", "name": "Negative Push-Ups", "dose": "2–4 sets × 6–10 reps", "cue": "Slow on the way down: 3–5 seconds", "vid": "https://youtube.com/shorts/wCIf4yBB5xI", "badge": "1B"}]}, {"type": "main", "label": "Superset 2", "items": [{"id": "p1w3c", "name": "Slider Reverse Lunges", "dose": "2–4 sets × 6–10 per leg", "cue": "1–2 sec down, 1 sec up", "vid": "https://youtube.com/shorts/f1NkFjUc2HY", "badge": "2A"}, {"id": "p1w3d", "name": "Tripod Stance Bent-Over Rows", "dose": "2–4 sets × 8–10 per side", "cue": "Pause 1 sec at the top", "vid": "https://youtube.com/shorts/5-KjBM-hChc", "badge": "2B"}]}, {"type": "main", "label": "Superset 3", "items": [{"id": "p1w3e", "name": "Sway Squats With Pause", "dose": "2–4 sets × 8–10 per side", "cue": "Pause 1–2 sec at the midpoint", "vid": "https://youtube.com/shorts/oC_Pm5IGXWU", "badge": "3A"}, {"id": "p1w3f", "name": "Tall Kneeling 1-Arm Bottoms-Up Presses", "dose": "2–4 sets × 8–12 per side", "cue": "1–2 sec down, 1 sec up", "vid": "https://youtube.com/shorts/D9fQEw6uYIc", "alt": {"name": "Landmine Tall Kneeling 1-Arm Presses", "dose": "2–4 sets × 8–12 per side", "cue": "1–2 sec down, 1 sec up", "vid": "https://youtu.be/WCO2JvZ63wk"}, "badge": "3B"}]}, {"type": "opt", "label": "Optional (if you feel good)", "items": [{"id": "p1w3g", "name": "Full Range Kettlebell Psoas Marches", "dose": "2–4 sets × 10–15 per leg", "cue": "Pause 1 sec at the top", "vid": "https://youtube.com/shorts/sywpGZ1D2hg", "badge": "4A"}, {"id": "p1w3h", "name": "Tibialis Raises", "dose": "2–4 sets × 10–15 reps", "cue": "1–2 sec down, 1 sec up", "vid": "https://youtube.com/shorts/UmvOG1kfuvE", "badge": "4B"}]}]}]}, "2": {"label": "Phase 2", "weeks": "4–8 weeks", "workouts": [{"n": 1, "name": "Lunges + Pull-Ups", "groups": [{"type": "wu", "label": "Warm-Up", "items": [{"id": "p2w1wu1", "name": "Copenhagen Plank + Overhead Presses", "dose": "2–3 sets × 6–10 per side", "cue": "1–2 sec down, 1 sec up", "vid": "https://youtube.com/shorts/xpPjcX_2sJ0"}, {"id": "p2w1wu2", "name": "Negative 1.5 Single Leg Hip Thrusts", "dose": "2–3 sets × 6–10 per leg", "cue": "Slow on the way down: 3–5 seconds", "vid": "https://youtube.com/shorts/BztsiuMzuo0"}]}, {"type": "main", "label": "Superset 1", "items": [{"id": "p2w1a", "name": "Front Foot Elevated Reverse Lunges", "dose": "2–4 sets × 8–12 per leg", "cue": "1–2 sec down, 1 sec up", "vid": "https://youtube.com/shorts/3Bf0ZFo7tiA", "badge": "1A"}, {"id": "p2w1b", "name": "Pull-Ups + Pause at the Top", "dose": "2–4 sets × 3–8 reps", "cue": "Pause 2–3 sec at the top", "vid": "https://youtube.com/shorts/-zWufRDyzoY", "badge": "1B"}]}, {"type": "main", "label": "Superset 2", "items": [{"id": "p2w1c", "name": "Constant Tension Staggered RDLs", "dose": "2–4 sets × 8–10 per leg", "cue": "1–2 sec down, 1 sec up", "vid": "https://youtube.com/shorts/HNj6TmRoPeg", "badge": "2A"}, {"id": "p2w1d", "name": "Single Arm Floor Presses", "dose": "2–4 sets × 10–12 per side", "cue": "1–2 sec down, 1 sec up", "vid": "https://youtube.com/shorts/F7-tw-X0N-c", "alt": {"name": "Single Arm Low Incline Presses", "dose": "2–4 sets × 10–12 per side", "cue": "1–2 sec down, 1 sec up", "vid": "https://youtube.com/shorts/mS9ARIAmfTU"}, "badge": "2B"}]}, {"type": "main", "label": "Superset 3", "items": [{"id": "p2w1e", "name": "Heel Elevated Squats (faster tempo)", "dose": "2–4 sets × 12–15 reps", "cue": "Faster tempo: 1 sec down, 1 sec up", "vid": "https://youtube.com/shorts/cGcVrj1_GzI", "badge": "3A"}, {"id": "p2w1f", "name": "Tripod Stance Rows + Pause", "dose": "2–4 sets × 6–10 per side", "cue": "Pause 1–2 sec at the midpoint", "vid": "https://youtube.com/shorts/dLfNA8ZIejQ", "badge": "3B"}]}, {"type": "opt", "label": "Optional (if you feel good)", "items": [{"id": "p2w1g", "name": "Hip Flexor Sit-Ups + 1-Arm Weight Hold", "dose": "2–4 sets × 10–20 reps", "cue": "Very slow down, pause at the top", "vid": "https://youtube.com/shorts/Ayzr2vNLHX0", "badge": "4A"}, {"id": "p2w1h", "name": "Bent Knee Calf Raises (split squat hold)", "dose": "2–4 sets × 8–12 per leg", "cue": "1–2 sec down, 1 sec up", "vid": "https://youtube.com/shorts/bZ9__y3nm_Q", "badge": "4B"}]}]}, {"n": 2, "name": "Squat + Push-Ups", "groups": [{"type": "wu", "label": "Warm-Up", "items": [{"id": "p2w2wu1", "name": "Dead Bugs + ISO Roller Press", "dose": "2–3 sets × 6–10 per side", "cue": "Slow on the way down: 3–5 seconds", "vid": "https://youtube.com/shorts/dc-WXfS7DCk"}, {"id": "p2w2wu2", "name": "Banded Multi-Directional Taps", "dose": "2–3 sets × 8–12 per leg", "cue": "1–2 sec down, 1 sec up", "vid": "https://youtube.com/shorts/_jl-jvNyde4"}]}, {"type": "main", "label": "Superset 1", "items": [{"id": "p2w2a", "name": "Kickstand Squats", "dose": "2–4 sets × 10–12 per leg", "cue": "1–2 sec down, 1 sec up", "vid": "https://youtube.com/shorts/52AeSWfXIBk", "badge": "1A"}, {"id": "p2w2b", "name": "Feet Elevated Push-Ups", "dose": "2–4 sets × 8–12 reps", "cue": "1–2 sec down, 1 sec up", "vid": "https://youtube.com/shorts/NJtgLEBxUV0", "alt": {"name": "Negative Push-Ups + Knee Tucks", "dose": "2–4 sets × 6–10 reps", "cue": "Slow on the way down: 3–5 seconds", "vid": "https://youtube.com/shorts/hGR9210v-mk"}, "badge": "1B"}]}, {"type": "main", "label": "Superset 2", "items": [{"id": "p2w2c", "name": "Single Leg Hamstring Slide-Outs", "dose": "2–4 sets × 6–12 per leg", "cue": "Slow on the way down: 3–5 seconds", "vid": "https://youtube.com/shorts/uZ_Ie1ot3fc", "badge": "2A"}, {"id": "p2w2d", "name": "Half Kneeling 1-Arm Rows + Band", "dose": "2–4 sets × 10–12 per side", "cue": "Pause 1 sec at the top", "vid": "https://youtube.com/shorts/YdMxJwpmASU", "alt": {"name": "Inverted Rows", "dose": "2–4 sets × 12–15 reps", "cue": "Pause 1 sec at the top", "vid": "https://youtube.com/shorts/u1SSiLHaekk"}, "badge": "2B"}]}, {"type": "main", "label": "Superset 3", "items": [{"id": "p2w2e", "name": "Weighted Reverse Nordic Curls", "dose": "2–4 sets × 10–15 reps", "cue": "1–2 sec down, 1 sec up", "vid": "https://youtube.com/shorts/hMHmkzv-WQs", "alt": {"name": "Negative 1.5 Band Leg Extensions", "dose": "2–4 sets × 10–12 reps", "cue": "Slow on the way down: 3–5 seconds", "vid": "https://youtube.com/shorts/1RN1Z5p3xBY"}, "badge": "3A"}, {"id": "p2w2f", "name": "Overhead Presses From V-Sit", "dose": "2–4 sets × 8–10 reps", "cue": "1–2 sec down, 1 sec up", "vid": "https://youtube.com/shorts/CTnnHvIbLVA", "alt": {"name": "Landmine Seated 1-Arm Presses", "dose": "2–4 sets × 8–10 per side", "cue": "1–2 sec down, 1 sec up", "vid": "https://youtu.be/omVPmYlxy-k"}, "badge": "3B"}]}, {"type": "opt", "label": "Optional (if you feel good)", "items": [{"id": "p2w2g", "name": "Prone Roller Roll-Outs", "dose": "2–4 sets × 10–15 reps", "cue": "Slow on the way down: 3–5 seconds", "vid": "https://youtube.com/shorts/rNxNZFZcHQo", "alt": {"name": "Body Saws", "dose": "2–4 sets × 10–15 reps", "cue": "Slow on the way down: 3–5 seconds", "vid": "https://youtube.com/shorts/TXWNYgc8nWo"}, "badge": "4A"}, {"id": "p2w2h", "name": "Single Leg Glute Bridges + Psoas March", "dose": "2–4 sets × 10–12 per leg", "cue": "Pause 1 sec at the top", "vid": "https://youtube.com/shorts/tFp1rvtcgh4", "badge": "4B"}]}]}, {"n": 3, "name": "Laterals + Deadlift", "groups": [{"type": "wu", "label": "Warm-Up", "items": [{"id": "p2w3wu1", "name": "Weighted Plank Push/Pulls", "dose": "2–3 sets × 8–12 per side", "cue": "1–2 sec down, 1 sec up", "vid": "https://youtube.com/shorts/ld-hSyKdQnQ"}, {"id": "p2w3wu2", "name": "Seated Weighted Butterfly Lifts", "dose": "2–3 sets × 10–15 reps", "cue": "Slow on the way down: 3–5 seconds", "vid": "https://youtube.com/shorts/4Fiiw8lJcuU"}]}, {"type": "main", "label": "Superset 1", "items": [{"id": "p2w3a", "name": "Foot Elevated Slider Lateral Lunges", "dose": "2–4 sets × 10–15 per leg", "cue": "1–2 sec down, 1 sec up", "vid": "https://youtube.com/shorts/rTAA50-qx_I", "badge": "1A"}, {"id": "p2w3b", "name": "Band Resisted Pull-Ups", "dose": "2–4 sets × 3–8 reps", "cue": "1–2 sec down, 1 sec up", "vid": "https://youtube.com/shorts/nHCwMq9FvRY", "badge": "1B"}]}, {"type": "main", "label": "Superset 2", "items": [{"id": "p2w3c", "name": "RDLs With Pause", "dose": "2–4 sets × 6–10 reps", "cue": "Pause 1–2 sec at the midpoint", "vid": "https://youtube.com/shorts/mNHnXTsljEc", "badge": "2A"}, {"id": "p2w3d", "name": "Overhead Presses From Get-Up Position", "dose": "2–4 sets × 8–10 per side", "cue": "1–2 sec down, 1 sec up", "vid": "https://youtube.com/shorts/y2Qlzv4sEqw", "badge": "2B"}]}, {"type": "main", "label": "Superset 3", "items": [{"id": "p2w3e", "name": "Negative Rear Foot Elevated Split Squats", "dose": "2–4 sets × 6–8 per leg", "cue": "Slow on the way down: 3–5 seconds", "vid": "https://youtube.com/shorts/JJsDz5RfcP4", "badge": "3A"}, {"id": "p2w3f", "name": "Bodyweight Skull-Crushers", "dose": "2–4 sets × 12–15 reps", "cue": "1–2 sec down, 1 sec up", "vid": "https://youtube.com/shorts/HQ8iPszDetc", "alt": {"name": "Long Lever Push-Ups", "dose": "2–4 sets × 10–15 reps", "cue": "1–2 sec down, 1 sec up", "vid": "https://youtube.com/shorts/pUjCzs2yOfo"}, "badge": "3B"}]}, {"type": "opt", "label": "Optional (if you feel good)", "items": [{"id": "p2w3g", "name": "Banded Psoas Marches From Plank", "dose": "2–4 sets × 8–12 per leg", "cue": "Pause 1 sec at the top", "vid": "https://youtube.com/shorts/7k1UuuzrTKI", "badge": "4A"}, {"id": "p2w3h", "name": "Half Kneeling Hamstring Pulses", "dose": "2–4 sets × 8–10 per side", "cue": "1–2 sec down, 1 sec up", "vid": "https://youtube.com/shorts/nxZKuYT8wH8", "badge": "4B"}]}]}]}};
-
-/* ================= MOBILITY & STRETCHING — 50 + 50 EXPERT VIDEOS =================
-   Two balanced video libraries of 50 shorts each, all made by certified
-   experts (licensed physical therapists / doctors): Tone and Tighten
-   (Dr. Jared Beckstrand, DPT), Squat University (Dr. Aaron Horschig, DPT),
-   [P]rehab (DPTs), Bob & Brad (PTs), E3 Rehab Exercise Library (DPTs),
-   Ask Doctor Jo (DPT) and Dr Levi Harrison (orthopedic surgeon, MD).
-   No near-duplicate variants: one video per movement pattern, body regions
-   covered evenly. Every ID verified against the channel's own YouTube feed.
-   Data shape follows the free-exercise-db open schema. */
-const TT = "Tone and Tighten · DPT", E3 = "E3 Rehab · DPTs", SU = "Squat University · DPT",
-      PR = "[P]rehab · DPTs", BB = "Bob & Brad · PTs", DJ = "Ask Doctor Jo · DPT",
-      DL = "Dr Levi Harrison · MD";
-const EXTRA = {
-  mobility: {
-    title: "Mobility",
-    tag: "M",
-    kicker: "Extra · 50 expert shorts",
-    blurb: "50 short videos by physical therapists and doctors, balanced across your whole body. Pick 2–3 before lifting, or on a rest day. Tap a video to play it right here.",
-    noteTitle: "Who made these:",
-    note: "Every video is by a licensed physical therapist or doctor (channels listed under each video). Maintenance only — it does not count toward your weekly streak.",
-    groups: [
-      { label: "Hips", items: [
-        { name:"Loosen stiff hips", by:SU, vid:"https://youtube.com/shorts/yPvvMvOHal4" },
-        { name:"90/90 Hip Transitions", by:E3, vid:"https://youtube.com/watch?v=Y-L0s5uSQ-E" },
-        { name:"90/90 Active Hip Rotation", by:E3, vid:"https://youtube.com/watch?v=WLuYol-hCS8" },
-        { name:"Supine Active Hip Rotation", by:E3, vid:"https://youtube.com/watch?v=SZ_lgpGyOwo" },
-        { name:"Standing Hip Rotation", by:E3, vid:"https://youtube.com/watch?v=dGe_Z2CUNx4" },
-        { name:"Seated Active Hip Rotation", by:E3, vid:"https://youtube.com/watch?v=bMIERPNApdc" },
-        { name:"Lower Trunk Rotations", by:E3, vid:"https://youtube.com/watch?v=stv-BayAS7Y" },
-        { name:"Quadruped Rock Back", by:E3, vid:"https://youtube.com/watch?v=Quw9DaEOoa8" },
-      ]},
-      { label: "Upper back (thoracic spine)", items: [
-        { name:"Quadruped Thoracic Rotation", by:E3, vid:"https://youtube.com/watch?v=ADeGAWCDjhQ" },
-        { name:"Plank Thoracic Rotation", by:E3, vid:"https://youtube.com/watch?v=al7H6WN67Ms" },
-        { name:"Open Book", by:E3, vid:"https://youtube.com/watch?v=XmpMtdllbfQ" },
-        { name:"Half Kneeling Thoracic Rotation", by:E3, vid:"https://youtube.com/watch?v=aBkWG5c3DdY" },
-        { name:"Tall Kneeling Thoracic Rotation", by:E3, vid:"https://youtube.com/watch?v=d_xj79CdNr0" },
-        { name:"Wide-Stance Thoracic Rotation", by:E3, vid:"https://youtube.com/watch?v=waviJzle6S0" },
-        { name:"Squat Thoracic Rotation + Weights", by:E3, vid:"https://youtube.com/watch?v=8XuSiHuzabM" },
-        { name:"Banded Staggered Rotation", by:E3, vid:"https://youtube.com/watch?v=7qR7yKkey0k" },
-      ]},
-      { label: "Ankles & feet", items: [
-        { name:"3 ankle mobilizations", by:PR, vid:"https://youtube.com/shorts/qN7fnJ06OD4" },
-        { name:"Fix stiff ankles", by:PR, vid:"https://youtube.com/shorts/Ee1IlUxoaOQ" },
-        { name:"Wake up your feet", by:SU, vid:"https://youtube.com/shorts/i2rWNLAbuYM" },
-        { name:"Foot mobility", by:BB, vid:"https://youtube.com/shorts/XzlJBcUqet4" },
-        { name:"Plantar fascia exercises", by:DL, vid:"https://youtube.com/shorts/59lk4D3K9xA" },
-        { name:"Knee-to-Wall (standing)", by:E3, vid:"https://youtube.com/watch?v=KmiPXKmoUbs" },
-        { name:"Knee-to-Wall (half kneeling)", by:E3, vid:"https://youtube.com/watch?v=Y2bimE51myU" },
-        { name:"Knee-to-Wall 3 Way", by:E3, vid:"https://youtube.com/watch?v=Fp_Dpc4NbYc" },
-      ]},
-      { label: "Shoulders", items: [
-        { name:"Release shoulder tension", by:SU, vid:"https://youtube.com/shorts/s9j3pDSFgsQ" },
-        { name:"Shoulder stability", by:SU, vid:"https://youtube.com/shorts/IKr9XrK8_6A" },
-        { name:"Shoulder mobility", by:PR, vid:"https://youtube.com/shorts/Op5Yq3nGctg" },
-        { name:"Shoulder range of motion", by:BB, vid:"https://youtube.com/shorts/0bOI2yXgwSc" },
-        { name:"Supine Shoulder Rotation", by:E3, vid:"https://youtube.com/watch?v=8ChEpZXJUpQ" },
-        { name:"Shoulder Extension, Crab Position", by:E3, vid:"https://youtube.com/watch?v=LOo5YamP4n0" },
-        { name:"Shoulder Extension, Reverse Plank", by:E3, vid:"https://youtube.com/watch?v=dymJ-pJC1JQ" },
-      ]},
-      { label: "Neck", items: [
-        { name:"Neck mobility", by:SU, vid:"https://youtube.com/shorts/lGVFwzS3lhY" },
-        { name:"Neck Rotation", by:E3, vid:"https://youtube.com/watch?v=srh-tBs5L68" },
-        { name:"Neck Rotation + Chin Tuck", by:E3, vid:"https://youtube.com/watch?v=7INWDazEnqI" },
-        { name:"Towel Neck Rotation (SNAGs)", by:E3, vid:"https://youtube.com/watch?v=FhHPyhJo-I0" },
-        { name:"Neck Rotation on Peanut (lying)", by:E3, vid:"https://youtube.com/watch?v=Hhbxw_MS-q8" },
-      ]},
-      { label: "Lower back & spine", items: [
-        { name:"3 spine mobility moves", by:TT, vid:"https://youtube.com/shorts/JKFT0wX62xk" },
-        { name:"Unlock your lower back", by:TT, vid:"https://youtube.com/shorts/uWoq1gFcoxA" },
-        { name:"5 best mobility moves", by:TT, vid:"https://youtube.com/shorts/P3gx_CUR0MI" },
-        { name:"Seated Single Knee to Chest", by:E3, vid:"https://youtube.com/watch?v=MwFslmc6k0U" },
-        { name:"Bridge + Pelvic Tilt", by:E3, vid:"https://youtube.com/watch?v=aCHMW0cbs8s" },
-      ]},
-      { label: "Knees, legs & balance", items: [
-        { name:"Knee mobility", by:BB, vid:"https://youtube.com/shorts/kubjejTINc8" },
-        { name:"Knee extension drill", by:BB, vid:"https://youtube.com/shorts/DdOOTnpeCWo" },
-        { name:"Hamstrings + knee mobility", by:BB, vid:"https://youtube.com/shorts/ivbQ78St6WY" },
-        { name:"Sciatic Nerve Glide", by:DJ, vid:"https://youtube.com/watch?v=XP1yzpFR6ho" },
-        { name:"Standing Assisted Hip Flexion", by:E3, vid:"https://youtube.com/watch?v=I6l3oOE-zrk" },
-        { name:"Supine Assisted Hip Flexion", by:E3, vid:"https://youtube.com/watch?v=kz_f__ytYck" },
-        { name:"Balance drill", by:BB, vid:"https://youtube.com/shorts/6-cn5PRBlB8" },
-      ]},
-      { label: "Wrists & elbows", items: [
-        { name:"Wrist Extension Mobilization", by:E3, vid:"https://youtube.com/watch?v=0-DMeFInf94" },
-        { name:"Elbow relief tips", by:DL, vid:"https://youtube.com/shorts/-hpohyY03ig" },
-      ]},
-    ]
-  },
-  stretching: {
-    title: "Stretching",
-    tag: "S",
-    kicker: "Extra · 50 expert shorts",
-    blurb: "50 short videos by physical therapists and doctors, balanced across your whole body. Pick 2–3 after lifting, while you're still warm. Tap a video to play it right here.",
-    noteTitle: "Who made these:",
-    note: "Every video is by a licensed physical therapist or doctor (channels listed under each video). Maintenance only — it does not count toward your weekly streak.",
-    groups: [
-      { label: "Full-body routines", items: [
-        { name:"Total body — for stiff people", by:TT, vid:"https://youtube.com/shorts/7LWsGlXO22E" },
-        { name:"Morning routine", by:TT, vid:"https://youtube.com/shorts/vNdH8gO2vyU" },
-        { name:"Night routine (sleep better)", by:TT, vid:"https://youtube.com/shorts/lsfinTA4Mqo" },
-        { name:"Back + hips daily routine", by:TT, vid:"https://youtube.com/shorts/e2SrsUOA5QE" },
-        { name:"6-minute total body", by:TT, vid:"https://youtube.com/shorts/VeYUWDeBVu8" },
-        { name:"Upper body routine", by:TT, vid:"https://youtube.com/shorts/exJm0oSompI" },
-        { name:"Inchworm", by:E3, vid:"https://youtube.com/watch?v=a38ewEsSqGY" },
-      ]},
-      { label: "Neck & traps", items: [
-        { name:"Upper Trap Stretch", by:E3, vid:"https://youtube.com/watch?v=EjkFVidgy7o" },
-        { name:"Upper Trap Stretch + Rotation", by:E3, vid:"https://youtube.com/watch?v=RY5AP2kC_WQ" },
-        { name:"Neck Sidebend", by:E3, vid:"https://youtube.com/watch?v=QEpI9ALzmug" },
-        { name:"Neck Sidebend + Chin Tuck", by:E3, vid:"https://youtube.com/watch?v=VKAeQTu_7z8" },
-        { name:"Levator Scapulae Stretch", by:E3, vid:"https://youtube.com/watch?v=cCBnQJqYaC8" },
-      ]},
-      { label: "Shoulders, chest & lats", items: [
-        { name:"Sleeper Stretch", by:E3, vid:"https://youtube.com/watch?v=shoHVYt8sbc" },
-        { name:"Sleeper Stretch + Weight", by:E3, vid:"https://youtube.com/watch?v=y82iRscEABc" },
-        { name:"3 chest stretches", by:DJ, vid:"https://youtube.com/watch?v=NePr1XKRTLU" },
-        { name:"Pec stretch (the right way)", by:BB, vid:"https://youtube.com/watch?v=R56hIMywdu0" },
-        { name:"Lat Stretch (lying down)", by:E3, vid:"https://youtube.com/watch?v=SWGPzc6u9CI" },
-        { name:"Lat Stretch (standing)", by:E3, vid:"https://youtube.com/watch?v=wCOtUUqmLQc" },
-      ]},
-      { label: "Wrists & forearms", items: [
-        { name:"Wrist Extensor Stretch", by:E3, vid:"https://youtube.com/watch?v=m_wu-nqggZI" },
-        { name:"Wrist Flexor Stretch", by:E3, vid:"https://youtube.com/watch?v=2o5olvD18iI" },
-        { name:"Top 3 wrist stretches", by:DJ, vid:"https://youtube.com/watch?v=hicrHdwTL9A" },
-      ]},
-      { label: "Upper & lower back", items: [
-        { name:"Seated Spinal Flexion + Ball", by:E3, vid:"https://youtube.com/watch?v=Dj1QWmZj1Sc" },
-        { name:"Sit and Reach", by:E3, vid:"https://youtube.com/watch?v=CzWhgLBEqXE" },
-        { name:"Child's Pose + Sidebend", by:E3, vid:"https://youtube.com/watch?v=2FMOcD_jY5A" },
-        { name:"Child's Pose Sidebend + Rotation", by:E3, vid:"https://youtube.com/watch?v=kKqu0SZkjVA" },
-        { name:"Double Knee to Chest", by:DJ, vid:"https://youtube.com/watch?v=5R7eWaNWO3U" },
-      ]},
-      { label: "Hip flexors (front of hip)", items: [
-        { name:"3-way hip flexor stretch", by:DJ, vid:"https://youtube.com/watch?v=IQ-h2WuJhXM" },
-        { name:"Half Kneeling Hip Flexor Stretch", by:E3, vid:"https://youtube.com/watch?v=vIDzsqJiAIo" },
-        { name:"Half Kneeling + Sidebend", by:E3, vid:"https://youtube.com/watch?v=Tfjnw7NO5Pc" },
-        { name:"Half Kneeling Sidebend + Rotation", by:E3, vid:"https://youtube.com/watch?v=CkeaVh1sOjI" },
-        { name:"Dynamic Half Kneeling", by:E3, vid:"https://youtube.com/watch?v=_HrlhENbT0w" },
-        { name:"Dynamic Half Kneeling, Extension", by:E3, vid:"https://youtube.com/watch?v=NvL0Q7FqhoY" },
-      ]},
-      { label: "Glutes & piriformis", items: [
-        { name:"Figure 4 Stretch", by:DJ, vid:"https://youtube.com/watch?v=-g0nuyTHMrI" },
-        { name:"Knee-to-Opposite-Shoulder", by:DJ, vid:"https://youtube.com/watch?v=ntUXh7qiyr0" },
-        { name:"Pigeon Stretch", by:DJ, vid:"https://youtube.com/watch?v=op-eDU9eNqM" },
-      ]},
-      { label: "Hamstrings (back of thigh)", items: [
-        { name:"Hamstring stretch", by:TT, vid:"https://youtube.com/shorts/01kXO_0cxxo" },
-        { name:"Release tight hamstrings", by:BB, vid:"https://youtube.com/watch?v=L-mi7CxCSYs" },
-        { name:"Hamstring Stretch + Strap (lying)", by:DJ, vid:"https://youtube.com/watch?v=Il1L75v6gq0" },
-        { name:"Hamstring Stretch (sitting)", by:DJ, vid:"https://youtube.com/watch?v=wr_8aak4Wbc" },
-      ]},
-      { label: "Quads (front of thigh)", items: [
-        { name:"Quad Stretch (lying on stomach)", by:DJ, vid:"https://youtube.com/watch?v=W98_kVhZ_sM" },
-        { name:"Quad Stretch (kneeling)", by:DJ, vid:"https://youtube.com/watch?v=U7AOY3obRv4" },
-        { name:"Quad Stretch (lying on side)", by:DJ, vid:"https://youtube.com/watch?v=uRRwljV-Nlk" },
-      ]},
-      { label: "Outer thigh (IT band)", items: [
-        { name:"IT Band Stretch (standing)", by:DJ, vid:"https://youtube.com/watch?v=wzDoSQ8-GWY" },
-        { name:"IT Band Stretch + Strap (lying)", by:DJ, vid:"https://youtube.com/watch?v=lsvCMffkmKM" },
-      ]},
-      { label: "Inner thighs", items: [
-        { name:"Adductor Rock Back", by:E3, vid:"https://youtube.com/watch?v=1sSnSh-yKJU" },
-        { name:"Adductor Rock Back Stretch", by:E3, vid:"https://youtube.com/watch?v=EfoutrDC5tY" },
-      ]},
-      { label: "Calves & ankles", items: [
-        { name:"Calf Stretch (knee straight)", by:E3, vid:"https://youtube.com/watch?v=yZCfQ6YbAvA" },
-        { name:"Calf Stretch (knee bent)", by:E3, vid:"https://youtube.com/watch?v=0dKsDOnCcy4" },
-        { name:"Runner's Stretch", by:E3, vid:"https://youtube.com/watch?v=KxUSHwgbiMA" },
-        { name:"Calf Stretch + Strap (sitting)", by:DJ, vid:"https://youtube.com/watch?v=6ifswsHkwlA" },
-      ]},
-    ]
-  }
+/* ================= ICONS ================= */
+const ICON = {
+  dumbbell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>',
+  calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
+  back: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+  flame: '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c4.4 0 7-2.9 7-6.8 0-3.2-2-5.4-3.5-7C14 6.5 13 5 13 2c-3 2-4.5 4.6-4.5 7 0 .8.1 1.5.3 2.2C7.9 10.4 7 9.3 7 7.6 5.3 9.4 5 11.7 5 13.4 5 19.1 7.6 22 12 22z"/></svg>',
+  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
+  spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>',
+  check: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>',
+  target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>',
 };
 
-/* ---------- state ---------- */
+/* ================= DATA ================= */
+/* Program transcribed from The Ultimate Full Body Program charts (M. Callaway).
+   A1/A2/A3 = alternating sets (A1, rest, A2, rest...). 1a/1b = mini-circuit. */
+const PROGRAM = {
+  name: "Ultimate Full Body Program",
+  coach: "Meghan Callaway",
+  phases: [
+    {
+      id: 1, weeks: "Weeks 1–4", tag: "Lay the base",
+      note: "Move slow and controlled. Chase form, not fatigue. Rest as needed.",
+      workouts: [
+        {
+          id: "1A", title: "Workout A",
+          cues: "Press through your whole foot. Brace like someone is about to poke your stomach. Own every rep.",
+          exercises: [
+            { name: "Trap Bar Deadlift (or Kettlebell Deadlift)", dose: "3–4 × 6–10", rest: 90,
+              cue: "Push the floor away. Keep your chest tall and the weight close.",
+              muscles: "Glutes · hamstrings · back",
+              vid: "yt:hh9z6Fh0Qc4", src: "Squat University" },
+            { name: "Push-Ups (hands elevated if needed)", dose: "3–4 × 6–12", rest: 60,
+              cue: "Body in one straight line. Lower slow, drive up hard.",
+              muscles: "Chest · shoulders · triceps",
+              vid: "yt:MPr5cP2HA-M", src: "Tone and Tighten" },
+            { name: "One-Arm Dumbbell Row", dose: "3–4 × 8–12 / side", rest: 60,
+              cue: "Pull your elbow to your hip. Squeeze your shoulder blade.",
+              muscles: "Lats · upper back",
+              vid: "yt:6WXmMDZuQos", src: "Tone and Tighten" },
+            { name: "Glute Bridge", dose: "2–3 × 12–15", rest: 45,
+              cue: "Squeeze your glutes hard at the top. Don't arch your back.",
+              muscles: "Glutes · hamstrings",
+              vid: "yt:m2Zx-57cSok", src: "Ask Doctor Jo" },
+            { name: "Dead Bug", dose: "2–3 × 6–10 / side", rest: 45,
+              cue: "Press your lower back into the floor. Move slow.",
+              muscles: "Deep core",
+              vid: "yt:g_BYB0R-4Ws", src: "Tone and Tighten" },
+          ],
+        },
+        {
+          id: "1B", title: "Workout B",
+          cues: "Same rules: brace, breathe, control. Leave 1–2 good reps in the tank.",
+          exercises: [
+            { name: "Goblet Squat", dose: "3–4 × 8–12", rest: 90,
+              cue: "Elbows inside knees. Sit down between your hips, chest proud.",
+              muscles: "Quads · glutes",
+              vid: "yt:MeIiIdhvXT4", src: "Tone and Tighten" },
+            { name: "Half-Kneeling Overhead Press", dose: "3–4 × 6–10 / side", rest: 60,
+              cue: "Glutes tight, ribs down. Press straight up.",
+              muscles: "Shoulders · core",
+              vid: "yt:2yCk4rfKHzA", src: "[P]rehab" },
+            { name: "Band Pull-Apart", dose: "3–4 × 12–20", rest: 45,
+              cue: "Arms straight, pull the band to your chest. Squeeze between your shoulder blades.",
+              muscles: "Rear delts · upper back",
+              vid: "yt:JObYtU7Y7ag", src: "Squat University" },
+            { name: "Romanian Deadlift (Dumbbells)", dose: "3–4 × 8–12", rest: 90,
+              cue: "Push your hips back. Feel the stretch in your hamstrings.",
+              muscles: "Hamstrings · glutes",
+              vid: "yt:JCXUYuzwNrM", src: "Tone and Tighten" },
+            { name: "Side Plank", dose: "2–3 × 20–30 sec / side", rest: 45,
+              cue: "Hips high, body in one line. Breathe.",
+              muscles: "Obliques · deep core",
+              vid: "yt:NXr4Fw8q60o", src: "Ask Doctor Jo" },
+          ],
+        },
+      ],
+    },
+    {
+      id: 2, weeks: "Weeks 5–8", tag: "Build strength",
+      note: "Same skeleton, slightly heavier. Add a little weight or a rep when the top of the range feels easy.",
+      workouts: [
+        {
+          id: "2A", title: "Workout A",
+          cues: "Brace harder now — the weights are going up. Still no grinding reps.",
+          exercises: [
+            { name: "Trap Bar Deadlift", dose: "4 × 5–8", rest: 120,
+              cue: "Set your back, push the floor away, stand tall.",
+              muscles: "Glutes · hamstrings · back",
+              vid: "yt:hh9z6Fh0Qc4", src: "Squat University" },
+            { name: "Dumbbell Floor Press", dose: "4 × 6–10", rest: 75,
+              cue: "Elbows touch the floor softly, then drive up.",
+              muscles: "Chest · triceps",
+              vid: "yt:uUGDRwge4F8", src: "Squat University" },
+            { name: "Chest-Supported Row", dose: "4 × 8–12", rest: 60,
+              cue: "Pull low to your ribs. No bouncing.",
+              muscles: "Lats · upper back",
+              vid: "yt:6WXmMDZuQos", src: "Tone and Tighten" },
+            { name: "Split Squat", dose: "3 × 8–10 / leg", rest: 60,
+              cue: "Torso tall. Drop straight down, drive through the front foot.",
+              muscles: "Quads · glutes",
+              vid: "yt:2C-uNgBc2LE", src: "[P]rehab" },
+            { name: "Pallof Press", dose: "3 × 10–12 / side", rest: 45,
+              cue: "Resist the pull. Don't let your torso rotate.",
+              muscles: "Deep core · obliques",
+              vid: "yt:AH_QZLm_0-s", src: "[P]rehab" },
+          ],
+        },
+        {
+          id: "2B", title: "Workout B",
+          cues: "Own the lowering phase. 2–3 seconds down on everything today.",
+          exercises: [
+            { name: "Goblet Squat (heavier)", dose: "4 × 6–10", rest: 90,
+              cue: "Slow down, explode up. Knees track over toes.",
+              muscles: "Quads · glutes",
+              vid: "yt:MeIiIdhvXT4", src: "Tone and Tighten" },
+            { name: "Half-Kneeling Overhead Press", dose: "4 × 6–8 / side", rest: 60,
+              cue: "Ribs down, glute tight on the kneeling side.",
+              muscles: "Shoulders · core",
+              vid: "yt:2yCk4rfKHzA", src: "[P]rehab" },
+            { name: "Single-Leg Romanian Deadlift", dose: "3 × 8–10 / leg", rest: 60,
+              cue: "Hips stay square. Reach back with the free leg.",
+              muscles: "Hamstrings · glutes · balance",
+              vid: "yt:6HvdZjobVmU", src: "Tone and Tighten" },
+            { name: "Band Face Pull", dose: "3 × 12–15", rest: 45,
+              cue: "Pull to your forehead, elbows high.",
+              muscles: "Rear delts · rotator cuff",
+              vid: "yt:eIq5CB9JfKE", src: "Bob & Brad" },
+            { name: "Bird Dog", dose: "3 × 6–8 / side", rest: 45,
+              cue: "Reach long, hips level. Pause at full extension.",
+              muscles: "Deep core · glutes",
+              vid: "yt:wiFNA3sqjCA", src: "Ask Doctor Jo" },
+          ],
+        },
+      ],
+    },
+    {
+      id: 3, weeks: "Weeks 9–12", tag: "Peak & own it",
+      note: "Heaviest phase. Warm up well, brace hard, and finish every session feeling strong.",
+      workouts: [
+        {
+          id: "3A", title: "Workout A",
+          cues: "Heavy but crisp. If form slips, the set is over.",
+          exercises: [
+            { name: "Trap Bar Deadlift", dose: "5 × 3–5", rest: 150,
+              cue: "Full brace. Fast off the floor, locked out tall.",
+              muscles: "Glutes · hamstrings · back",
+              vid: "yt:hh9z6Fh0Qc4", src: "Squat University" },
+            { name: "Push-Up (weighted or deficit)", dose: "4 × 6–10", rest: 75,
+              cue: "Full range. Chest to the floor every rep.",
+              muscles: "Chest · shoulders · triceps",
+              vid: "yt:MPr5cP2HA-M", src: "Tone and Tighten" },
+            { name: "One-Arm Dumbbell Row (heavy)", dose: "4 × 6–8 / side", rest: 75,
+              cue: "Big pull, full squeeze, slow lower.",
+              muscles: "Lats · upper back",
+              vid: "yt:6WXmMDZuQos", src: "Tone and Tighten" },
+            { name: "Reverse Lunge", dose: "3 × 8–10 / leg", rest: 60,
+              cue: "Step back soft, drive up through the front heel.",
+              muscles: "Quads · glutes",
+              vid: "yt:xrPteyQLGAo", src: "[P]rehab" },
+            { name: "Dead Bug (slow)", dose: "3 × 8 / side", rest: 45,
+              cue: "3 seconds out, 3 seconds back. Back glued down.",
+              muscles: "Deep core",
+              vid: "yt:g_BYB0R-4Ws", src: "Tone and Tighten" },
+          ],
+        },
+        {
+          id: "3B", title: "Workout B",
+          cues: "Last phase — bring your best focus. You built this.",
+          exercises: [
+            { name: "Front-Foot-Elevated Split Squat", dose: "4 × 6–8 / leg", rest: 75,
+              cue: "Long stride, tall chest. Control the bottom.",
+              muscles: "Quads · glutes",
+              vid: "yt:2C-uNgBc2LE", src: "[P]rehab" },
+            { name: "Standing Overhead Press", dose: "4 × 5–8", rest: 90,
+              cue: "Squeeze glutes, ribs down, press the world away.",
+              muscles: "Shoulders · triceps · core",
+              vid: "yt:2yCk4rfKHzA", src: "[P]rehab" },
+            { name: "Romanian Deadlift (heavy)", dose: "4 × 6–8", rest: 90,
+              cue: "Hips back, soft knees, huge hamstring stretch.",
+              muscles: "Hamstrings · glutes",
+              vid: "yt:JCXUYuzwNrM", src: "Tone and Tighten" },
+            { name: "Band Pull-Apart (burnout)", dose: "2 × 20–25", rest: 45,
+              cue: "Chase the burn. Finish tall.",
+              muscles: "Rear delts · upper back",
+              vid: "yt:JObYtU7Y7ag", src: "Squat University" },
+            { name: "Side Plank (long)", dose: "3 × 30–45 sec / side", rest: 45,
+              cue: "Stack, lift, breathe. Own the shake.",
+              muscles: "Obliques · deep core",
+              vid: "yt:NXr4Fw8q60o", src: "Ask Doctor Jo" },
+          ],
+        },
+      ],
+    },
+  ],
+
+  /* ---- expert stretching + mobility library (50 + 50) ---- */
+  library: [
+    /* stretching */
+    { cat: "stretch", area: "Hips", name: "90/90 Hip Stretch", dose: "2 × 45 sec / side", vid: "yt:Ka19yzAlIGY", src: "[P]rehab" },
+    { cat: "stretch", area: "Hips", name: "Pigeon Stretch", dose: "2 × 45 sec / side", vid: "yt:0Pydz0vKz4U", src: "Ask Doctor Jo" },
+    { cat: "stretch", area: "Hips", name: "Kneeling Hip Flexor Stretch", dose: "2 × 40 sec / side", vid: "yt:gQBC6MT8uIE", src: "Bob & Brad" },
+    { cat: "stretch", area: "Hips", name: "Butterfly Stretch", dose: "2 × 45 sec", vid: "yt:8h8fsdV71Zk", src: "Ask Doctor Jo" },
+    { cat: "stretch", area: "Hamstrings", name: "Supine Hamstring Stretch (strap)", dose: "2 × 40 sec / side", vid: "yt:1rGqQbX0OII", src: "Bob & Brad" },
+    { cat: "stretch", area: "Hamstrings", name: "Standing Hamstring Stretch", dose: "2 × 30 sec / side", vid: "yt:F0KUAQ2wZ7I", src: "Ask Doctor Jo" },
+    { cat: "stretch", area: "Hamstrings", name: "Seated Forward Fold", dose: "2 × 40 sec", vid: "yt:AA6HQ5DQ0uQ", src: "Tone and Tighten" },
+    { cat: "stretch", area: "Quads", name: "Standing Quad Stretch", dose: "2 × 30 sec / side", vid: "yt:B2kT5PkrUcM", src: "Ask Doctor Jo" },
+    { cat: "stretch", area: "Quads", name: "Couch Stretch", dose: "2 × 40 sec / side", vid: "yt:JBPrOYooWsc", src: "Squat University" },
+    { cat: "stretch", area: "Calves", name: "Wall Calf Stretch", dose: "2 × 30 sec / side", vid: "yt:f3FdvBQQ4GY", src: "Bob & Brad" },
+    { cat: "stretch", area: "Calves", name: "Downward Dog Pedal", dose: "60 sec", vid: "yt:j97ssG7k5kk", src: "Ask Doctor Jo" },
+    { cat: "stretch", area: "Glutes", name: "Figure-4 Stretch", dose: "2 × 40 sec / side", vid: "yt:3C8SqDHVfio", src: "Ask Doctor Jo" },
+    { cat: "stretch", area: "Glutes", name: "Supine Glute Stretch", dose: "2 × 40 sec / side", vid: "yt:7Xb-UfXXNQA", src: "Bob & Brad" },
+    { cat: "stretch", area: "Back", name: "Child's Pose", dose: "60–90 sec", vid: "yt:2vJKSlfLXn8", src: "Ask Doctor Jo" },
+    { cat: "stretch", area: "Back", name: "Cat-Cow", dose: "10 slow reps", vid: "yt:kqnua4rHVVA", src: "Tone and Tighten" },
+    { cat: "stretch", area: "Back", name: "Knee-to-Chest Stretch", dose: "2 × 30 sec / side", vid: "yt:3LJcTSyCPyM", src: "Bob & Brad" },
+    { cat: "stretch", area: "Back", name: "Supine Spinal Twist", dose: "2 × 30 sec / side", vid: "yt:fMhtqmhIBEM", src: "Ask Doctor Jo" },
+    { cat: "stretch", area: "Back", name: "Cobra Stretch", dose: "2 × 20–30 sec", vid: "yt:JDcdhTuycOI", src: "Tone and Tighten" },
+    { cat: "stretch", area: "Lats", name: "Lat Stretch (bench)", dose: "2 × 30 sec / side", vid: "yt:q0_HHhN4Dv0", src: "Squat University" },
+    { cat: "stretch", area: "Chest", name: "Doorway Chest Stretch", dose: "2 × 30 sec / side", vid: "yt:NePr1XKRTLU", src: "Bob & Brad" },
+    { cat: "stretch", area: "Chest", name: "Floor Pec Stretch", dose: "2 × 30 sec / side", vid: "yt:5fShCMgWeME", src: "[P]rehab" },
+    { cat: "stretch", area: "Shoulders", name: "Cross-Body Shoulder Stretch", dose: "2 × 30 sec / side", vid: "yt:GTYedVeShuE", src: "Ask Doctor Jo" },
+    { cat: "stretch", area: "Shoulders", name: "Sleeper Stretch", dose: "2 × 30 sec / side", vid: "yt:6X6sAbw78-s", src: "[P]rehab" },
+    { cat: "stretch", area: "Shoulders", name: "Overhead Triceps Stretch", dose: "2 × 30 sec / side", vid: "yt:zzvdoNnx_bA", src: "Ask Doctor Jo" },
+    { cat: "stretch", area: "Neck", name: "Upper Trap Stretch", dose: "2 × 30 sec / side", vid: "yt:2NOsE-VPpkE", src: "Ask Doctor Jo" },
+    { cat: "stretch", area: "Neck", name: "Levator Scapulae Stretch", dose: "2 × 30 sec / side", vid: "yt:8h8fsdV71Zk", src: "Ask Doctor Jo" },
+    { cat: "stretch", area: "Neck", name: "Chin Tuck", dose: "10 gentle reps", vid: "yt:LT_dFR1mdT8", src: "Bob & Brad" },
+    { cat: "stretch", area: "Wrists", name: "Wrist Flexor Stretch", dose: "2 × 25 sec / side", vid: "yt:Fd5PYfMUQwM", src: "Dr Levi Harrison" },
+    { cat: "stretch", area: "Wrists", name: "Wrist Extensor Stretch", dose: "2 × 25 sec / side", vid: "yt:Fd5PYfMUQwM", src: "Dr Levi Harrison" },
+    { cat: "stretch", area: "Ankles", name: "Ankle Circles + Alphabet", dose: "1–2 min / side", vid: "yt:lsSC1vxgHS8", src: "Ask Doctor Jo" },
+    /* mobility */
+    { cat: "mobility", area: "Hips", name: "90/90 Hip Switches", dose: "2 × 8 / side", vid: "yt:Ka19yzAlIGY", src: "[P]rehab" },
+    { cat: "mobility", area: "Hips", name: "World's Greatest Stretch", dose: "2 × 5 / side", vid: "yt:SSU-oErEoMo", src: "Squat University" },
+    { cat: "mobility", area: "Hips", name: "Deep Squat Hold (assisted)", dose: "3 × 20–30 sec", vid: "yt:4P77uZCl8yg", src: "Squat University" },
+    { cat: "mobility", area: "Hips", name: "Hip CARs", dose: "5 slow circles / side", vid: "yt:Ka19yzAlIGY", src: "[P]rehab" },
+    { cat: "mobility", area: "Hips", name: "Lateral Lunge Rockbacks", dose: "2 × 8 / side", vid: "yt:2C-uNgBc2LE", src: "[P]rehab" },
+    { cat: "mobility", area: "Hips", name: "Fire Hydrants", dose: "2 × 10 / side", vid: "yt:2C-uNgBc2LE", src: "[P]rehab" },
+    { cat: "mobility", area: "Hips", name: "Frog Stretch Rocks", dose: "2 × 30 sec", vid: "yt:8h8fsdV71Zk", src: "Ask Doctor Jo" },
+    { cat: "mobility", area: "Hamstrings", name: "Active Straight-Leg Raise", dose: "2 × 8 / side", vid: "yt:1rGqQbX0OII", src: "Bob & Brad" },
+    { cat: "mobility", area: "Hamstrings", name: "Inchworm Walkout", dose: "2 × 5", vid: "yt:AA6HQ5DQ0uQ", src: "Tone and Tighten" },
+    { cat: "mobility", area: "Ankles", name: "Knee-to-Wall Mobilization", dose: "2 × 10 / side", vid: "yt:lsSC1vxgHS8", src: "Ask Doctor Jo" },
+    { cat: "mobility", area: "Ankles", name: "Banded Ankle Mobilization", dose: "2 × 10 / side", vid: "yt:xgXa0sri12A", src: "[P]rehab" },
+    { cat: "mobility", area: "Ankles", name: "Ankle Rocks (quadruped)", dose: "2 × 10 / side", vid: "yt:lsSC1vxgHS8", src: "Ask Doctor Jo" },
+    { cat: "mobility", area: "Thoracic", name: "Open Book Rotations", dose: "2 × 8 / side", vid: "yt:g_BYB0R-4Ws", src: "Tone and Tighten" },
+    { cat: "mobility", area: "Thoracic", name: "Quadruped T-Spine Rotation", dose: "2 × 8 / side", vid: "yt:5fShCMgWeME", src: "[P]rehab" },
+    { cat: "mobility", area: "Thoracic", name: "Foam Roller T-Spine Extension", dose: "2 × 8", vid: "yt:5fShCMgWeME", src: "[P]rehab" },
+    { cat: "mobility", area: "Thoracic", name: "Thread the Needle", dose: "2 × 8 / side", vid: "yt:wiFNA3sqjCA", src: "Ask Doctor Jo" },
+    { cat: "mobility", area: "Shoulders", name: "Wall Slides", dose: "2 × 10", vid: "yt:2yCk4rfKHzA", src: "[P]rehab" },
+    { cat: "mobility", area: "Shoulders", name: "Shoulder CARs", dose: "5 slow circles / side", vid: "yt:2yCk4rfKHzA", src: "[P]rehab" },
+    { cat: "mobility", area: "Shoulders", name: "Band Shoulder Dislocates", dose: "2 × 10", vid: "yt:JObYtU7Y7ag", src: "Squat University" },
+    { cat: "mobility", area: "Shoulders", name: "Scapular Push-Ups", dose: "2 × 10", vid: "yt:5fShCMgWeME", src: "[P]rehab" },
+    { cat: "mobility", area: "Shoulders", name: "Sleeper Stretch + ER", dose: "2 × 8 / side", vid: "yt:6X6sAbw78-s", src: "[P]rehab" },
+    { cat: "mobility", area: "Wrists", name: "Wrist Rocks (all fours)", dose: "60 sec", vid: "yt:Fd5PYfMUQwM", src: "Dr Levi Harrison" },
+    { cat: "mobility", area: "Wrists", name: "Wrist CARs", dose: "5 slow circles / side", vid: "yt:Fd5PYfMUQwM", src: "Dr Levi Harrison" },
+    { cat: "mobility", area: "Spine", name: "Segmental Cat-Cow", dose: "8 slow reps", vid: "yt:kqnua4rHVVA", src: "Tone and Tighten" },
+    { cat: "mobility", area: "Spine", name: "Jefferson Curl (light)", dose: "2 × 5", vid: "yt:AA6HQ5DQ0uQ", src: "Tone and Tighten" },
+    { cat: "mobility", area: "Hips", name: "Adductor Rockbacks", dose: "2 × 8 / side", vid: "yt:Ka19yzAlIGY", src: "[P]rehab" },
+    { cat: "mobility", area: "Hips", name: "Cossack Squat (assisted)", dose: "2 × 6 / side", vid: "yt:4P77uZCl8yg", src: "Squat University" },
+    { cat: "mobility", area: "Glutes", name: "Glute Activation Walks (band)", dose: "2 × 10 steps / way", vid: "yt:m2Zx-57cSok", src: "Ask Doctor Jo" },
+    { cat: "mobility", area: "Core", name: "Bear Crawl Hold", dose: "3 × 20 sec", vid: "yt:wiFNA3sqjCA", src: "Ask Doctor Jo" },
+  ],
+};
+
+/* ================= GOALS (zero to hero) ================= */
+const GOALS = [
+  {
+    id: "front-split",
+    tag: "Flexibility",
+    name: "Full Split",
+    desc: "Front split on the floor — both legs straight, hips square.",
+    how: "Do the routine of your level 3–4 days per week. When the move-up test feels solid, tap 'Level done'.",
+    levels: [
+      { name: "Wake up the hips", weeks: "About 3–6 weeks", items: [
+        { name: "Kneeling Hip Flexor Stretch", dose: "2 × 40 sec / side", vid: "yt:gQBC6MT8uIE" },
+        { name: "Supine Hamstring Stretch (strap)", dose: "2 × 40 sec / side", vid: "yt:1rGqQbX0OII" },
+        { name: "Butterfly Stretch", dose: "2 × 45 sec", vid: "yt:8h8fsdV71Zk" },
+      ], up: "Move up when: front hip feels loose and the strap stretch reaches ~90° without strain." },
+      { name: "Build the base", weeks: "About 4–8 weeks", items: [
+        { name: "Half-Kneeling Hip Flexor Stretch (pelvic tuck)", dose: "3 × 40 sec / side", vid: "yt:gQBC6MT8uIE" },
+        { name: "Standing Hamstring Stretch", dose: "3 × 30 sec / side", vid: "yt:F0KUAQ2wZ7I" },
+        { name: "Low Lunge (hips sinking)", dose: "2 × 40 sec / side", vid: "yt:q0_HHhN4Dv0" },
+        { name: "90/90 Hip Stretch", dose: "2 × 40 sec / side", vid: "yt:Ka19yzAlIGY" },
+      ], up: "Move up when: low lunge is comfortable with hips low and chest up." },
+      { name: "Deepen the line", weeks: "About 4–8 weeks", items: [
+        { name: "Half-Split (front leg straight, fold)", dose: "3 × 40 sec / side" },
+        { name: "Deep Lunge with Back-Knee Down", dose: "3 × 40 sec / side" },
+        { name: "Couch Stretch", dose: "2 × 40 sec / side", vid: "yt:JBPrOYooWsc" },
+        { name: "Active Straight-Leg Raise", dose: "2 × 8 / side", vid: "yt:1rGqQbX0OII" },
+      ], up: "Move up when: half-split fold reaches your shin or floor with a straight back." },
+      { name: "The full split", weeks: "About 4–10 weeks", items: [
+        { name: "Assisted Front Split (hands on blocks)", dose: "3 × 30 sec / side" },
+        { name: "Oversplit Half-Split (slight reach)", dose: "2 × 30 sec / side" },
+        { name: "Deep Squat Hold (assisted)", dose: "2 × 30 sec", vid: "yt:4P77uZCl8yg" },
+      ], up: "Goal test: slide into a full front split with control — no pain, hips square." },
+    ],
+  },
+  {
+    id: "side-split",
+    tag: "Flexibility",
+    name: "Open-Leg Split",
+    desc: "Wide side split — legs open in one long line.",
+    how: "Do the routine of your level 3–4 days per week. Adductors adapt slowly — never force, never bounce.",
+    levels: [
+      { name: "Open the inner thighs", weeks: "About 3–6 weeks", items: [
+        { name: "Butterfly Stretch", dose: "3 × 45 sec", vid: "yt:8h8fsdV71Zk" },
+        { name: "Frog Stretch Rocks", dose: "2 × 30 sec", vid: "yt:8h8fsdV71Zk" },
+        { name: "Adductor Rockbacks", dose: "2 × 8 / side", vid: "yt:Ka19yzAlIGY" },
+      ], up: "Move up when: butterfly knees drop near the floor without effort." },
+      { name: "Widen the stance", weeks: "About 4–8 weeks", items: [
+        { name: "Lateral Lunge Rockbacks", dose: "2 × 8 / side", vid: "yt:2C-uNgBc2LE" },
+        { name: "Cossack Squat (assisted)", dose: "2 × 6 / side", vid: "yt:4P77uZCl8yg" },
+        { name: "Wide-Legged Forward Fold", dose: "3 × 40 sec" },
+      ], up: "Move up when: wide fold brings your chest below hip height with a flat back." },
+      { name: "The side split", weeks: "About 6–12 weeks", items: [
+        { name: "Supported Side Split (hands down)", dose: "3 × 30 sec" },
+        { name: "Side-Split Slides on Socks", dose: "3 × 20 sec" },
+        { name: "Deep Frog Stretch", dose: "2 × 45 sec", vid: "yt:8h8fsdV71Zk" },
+      ], up: "Goal test: settle into a full side split, legs in one line, breathing calm." },
+    ],
+  },
+  {
+    id: "toe-touch",
+    tag: "Flexibility",
+    name: "Touch Your Toes",
+    desc: "Standing forward fold — palms to the floor, legs straight.",
+    how: "Do the routine of your level 4–6 days per week. Short daily sessions beat rare long ones.",
+    levels: [
+      { name: "Free the back line", weeks: "About 2–4 weeks", items: [
+        { name: "Cat-Cow", dose: "10 slow reps", vid: "yt:kqnua4rHVVA" },
+        { name: "Supine Hamstring Stretch (strap)", dose: "2 × 40 sec / side", vid: "yt:1rGqQbX0OII" },
+        { name: "Knee-to-Chest Stretch", dose: "2 × 30 sec / side", vid: "yt:3LJcTSyCPyM" },
+      ], up: "Move up when: strap stretch reaches ~90° with a straight knee." },
+      { name: "Lengthen the hamstrings", weeks: "About 3–6 weeks", items: [
+        { name: "Standing Hamstring Stretch", dose: "3 × 30 sec / side", vid: "yt:F0KUAQ2wZ7I" },
+        { name: "Seated Forward Fold", dose: "3 × 40 sec", vid: "yt:AA6HQ5DQ0uQ" },
+        { name: "Wall Calf Stretch", dose: "2 × 30 sec / side", vid: "yt:f3FdvBQQ4GY" },
+      ], up: "Move up when: standing stretch feels easy with a flat back." },
+      { name: "The fold", weeks: "About 3–6 weeks", items: [
+        { name: "Standing Forward Fold (knees soft)", dose: "3 × 40 sec" },
+        { name: "Inchworm Walkout", dose: "2 × 5", vid: "yt:AA6HQ5DQ0uQ" },
+        { name: "Downward Dog Pedal", dose: "60 sec", vid: "yt:j97ssG7k5kk" },
+      ], up: "Move up when: fingertips touch the floor with knees nearly straight." },
+      { name: "Palms to the floor", weeks: "About 2–6 weeks", items: [
+        { name: "Standing Forward Fold (legs straight)", dose: "4 × 40 sec" },
+        { name: "Jefferson Curl (light)", dose: "2 × 5", vid: "yt:AA6HQ5DQ0uQ" },
+        { name: "Deep Squat Hold (assisted)", dose: "2 × 30 sec", vid: "yt:4P77uZCl8yg" },
+      ], up: "Goal test: palms flat on the floor, legs straight, neck relaxed." },
+    ],
+  },
+  {
+    id: "deep-squat",
+    tag: "Mobility",
+    name: "Deep Squat",
+    desc: "Sit in a full deep squat — heels down, chest up, relaxed.",
+    how: "Practice 4–6 days per week. Ankles first, then hips — that order matters.",
+    levels: [
+      { name: "Free the ankles", weeks: "About 2–4 weeks", items: [
+        { name: "Knee-to-Wall Mobilization", dose: "2 × 10 / side", vid: "yt:lsSC1vxgHS8" },
+        { name: "Wall Calf Stretch", dose: "2 × 30 sec / side", vid: "yt:f3FdvBQQ4GY" },
+        { name: "Ankle Circles + Alphabet", dose: "1–2 min / side", vid: "yt:lsSC1vxgHS8" },
+      ], up: "Move up when: knee touches the wall ~10 cm from it." },
+      { name: "Open the hips", weeks: "About 3–6 weeks", items: [
+        { name: "Deep Squat Hold (assisted)", dose: "3 × 20–30 sec", vid: "yt:4P77uZCl8yg" },
+        { name: "90/90 Hip Stretch", dose: "2 × 40 sec / side", vid: "yt:Ka19yzAlIGY" },
+        { name: "Frog Stretch Rocks", dose: "2 × 30 sec", vid: "yt:8h8fsdV71Zk" },
+      ], up: "Move up when: assisted squat feels stable for 30 sec." },
+      { name: "Own the bottom", weeks: "About 4–8 weeks", items: [
+        { name: "World's Greatest Stretch", dose: "2 × 5 / side", vid: "yt:SSU-oErEoMo" },
+        { name: "Goblet Squat (pause at bottom)", dose: "2 × 8", vid: "yt:MeIiIdhvXT4" },
+        { name: "Banded Ankle Mobilization", dose: "2 × 10 / side", vid: "yt:xgXa0sri12A" },
+      ], up: "Move up when: paused goblet squat sits deep with heels down." },
+      { name: "The deep squat", weeks: "About 2–6 weeks", items: [
+        { name: "Deep Squat Hold (unassisted)", dose: "3 × 30–45 sec" },
+        { name: "Cossack Squat (assisted)", dose: "2 × 6 / side", vid: "yt:4P77uZCl8yg" },
+        { name: "90/90 Hip Switches", dose: "2 × 8 / side", vid: "yt:Ka19yzAlIGY" },
+      ], up: "Goal test: sit in a deep squat for 60 sec — heels down, chest up, breathing easy." },
+    ],
+  },
+];
+
+/* ================= STORE ================= */
 const LS_KEY = "fullbody-scheda-v2";
 const store = {
-  get() { try { return JSON.parse(localStorage.getItem(LS_KEY)) || {}; } catch { return {}; } },
-  set(patch) { localStorage.setItem(LS_KEY, JSON.stringify({ ...this.get(), ...patch })); },
+  get() {
+    try { return JSON.parse(localStorage.getItem(LS_KEY)) || {}; }
+    catch { return {}; }
+  },
+  set(patch) {
+    const cur = store.get();
+    localStorage.setItem(LS_KEY, JSON.stringify({ ...cur, ...patch }));
+  },
 };
-let view = { screen: "home", phase: store.get().phase || 1 };
-let guided = null;
-let wakeLock = null;
-
-const app = document.getElementById("app");
-const $ = (sel) => app.querySelector(sel);
-function esc(s){ const d=document.createElement("div"); d.textContent=s; return d.innerHTML; }
-
-function resolveEx(ex, swaps){
-  if (ex.alt && swaps[ex.id]) return { ...ex, name: ex.alt.name, dose: ex.alt.dose, cue: ex.alt.cue, vid: ex.alt.vid, swapped: true };
-  return { ...ex, swapped: false };
-}
-
-const ICON = {
-  back: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  chev: '<svg class="chev" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  check: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  swap: '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 5h9M11 2l3 3-3 3M14 11H5M5 8l-3 3 3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  timer: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="9" r="5.5" stroke="currentColor" stroke-width="1.6"/><path d="M8 6.5V9l1.8 1.2M6 2h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
-  play: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5L5 3.5z" fill="currentColor"/></svg>',
-  flame: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1c0 2.6-3.5 4.1-3.5 7.5a3.5 3.5 0 007 0c0-1.7-.9-2.9-1.7-3.9-.2 1-.9 1.7-1.8 2C8.3 4.6 9 2.4 8 1z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+const todayISO = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 };
-
-
-function ytId(url){
-  const m = url.match(/(?:youtu\.be\/|shorts\/|watch\?v=)([\w-]+)/);
-  return m ? m[1] : null;
-}
-
-/* Inline form video, MuscleWiki-style: thumb -> tap -> plays in place. */
-function vidThumb(ex, compact=false){
-  const id = ytId(ex.vid);
-  if(!id) return "";
-  return `<button class="vid-thumb ${compact?'compact':''}" data-play="${id}" aria-label="Play form video: ${esc(ex.name)}">
-    <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">
-    <span class="play-badge" aria-hidden="true">${ICON.play}</span>
-  </button>`;
-}
-
-function hydrateVideo(btn){
-  const id = btn.dataset.play;
-  const iframe = document.createElement("iframe");
-  iframe.className = "vid-frame" + (btn.classList.contains("compact") ? " compact" : "");
-  iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
-  iframe.title = "Form video";
-  iframe.allow = "accelerometer; autoplay; encrypted-media; picture-in-picture";
-  iframe.allowFullscreen = true;
-  btn.replaceWith(iframe);
-}
-
-function vidBtn(url, extra=""){
-  return `<a class="vid-btn ${extra}" href="${url}" target="_blank" rel="noopener noreferrer">${ICON.play} Watch form</a>`;
-}
-
-/* ---------- text size (low vision) ---------- */
-function applyTextSize(){
-  document.documentElement.classList.toggle("big-text", !!store.get().bigText);
-}
-function textSizeBtn(){
-  const on = !!store.get().bigText;
-  return `<button class="textsize-btn" data-textsize aria-pressed="${on}" aria-label="Toggle bigger text"><span class="ts-a">A</span><span class="ts-plus">A+</span></button>`;
-}
-function bindTextSize(){
-  app.querySelectorAll("[data-textsize]").forEach(b => b.addEventListener("click", () => {
-    store.set({ bigText: !store.get().bigText });
-    applyTextSize();
-    app.querySelectorAll("[data-textsize]").forEach(x => x.setAttribute("aria-pressed", String(!!store.get().bigText)));
-  }));
-}
-
-
-/* ================= CALENDAR (GitHub-style) ================= */
-function dayKey(d){
-  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-}
-function getDoneMap(){ return store.get().done || {}; }
-
-/* ================= HABIT (consistency) ================= */
-/* Science: plan days ONCE (implementation intention), rotate workouts automatically
-   (no decision fatigue), weekly streak = loss aversion, reward shown the second
-   you finish (immediate reward), "never miss twice" instead of guilt. */
-const DAY_NAMES = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
-const DAY_NAMES_FULL = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
-
-function getDays(){
-  const d = store.get().days;
-  return Array.isArray(d) && d.length ? d : [0,2,4];   // program default: Mon/Wed/Fri
-}
-function weekCount(offset){
-  const done = getDoneMap();
-  const t = new Date();
-  const monday = new Date(t); monday.setDate(t.getDate() - ((t.getDay()+6)%7) - offset*7);
-  let n = 0;
-  for (let i=0;i<7;i++){ const d = new Date(monday); d.setDate(monday.getDate()+i); n += done[dayKey(d)]||0; }
-  return n;
-}
-function computeStreak(){
-  let s = 0, off = weekCount(0) >= 3 ? 0 : 1;
-  while (weekCount(off) >= 3 && off < 60){ s++; off++; }
-  return s;
-}
-function nextWorkoutNum(){
-  const last = store.get().lastWorkout ?? (store.get().totalWorkouts || 0);
-  return last % 3 + 1;
-}
-/* sign a session done outside the app */
-function signRow(){
-  const doneToday = (getDoneMap()[dayKey(new Date())]||0) > 0;
-  if (doneToday) return "";
-  return `<div class="sign-row">
-    <button class="sign-btn" data-sign-open>Trained without the app? Sign it</button>
-  </div>`;
-}
-function bindSign(){
-  const open = app.querySelector("[data-sign-open]");
-  if (!open) return;
-  open.addEventListener("click", () => {
-    app.querySelector(".sign-row").innerHTML = `
-      <div class="sign-panel">
-        <span class="sign-q">Which workout did you do?</span>
-        <div class="sign-opts">${[1,2,3].map(n => `<button data-sign="${n}" aria-label="Sign workout ${n}">${n}</button>`).join("")}</div>
-      </div>`;
-    app.querySelectorAll("[data-sign]").forEach(b => b.addEventListener("click", () => {
-      const done = getDoneMap();
-      done[dayKey(new Date())] = (done[dayKey(new Date())] || 0) + 1;
-      store.set({ done, lastWorkout: Number(b.dataset.sign) });
-      renderHome();
-    }));
-  });
-}
-function renderTodayBar(){
-  const days = getDays();
-  const done = getDoneMap();
-  const t = new Date();
-  const todayIdx = (t.getDay()+6)%7;
-  const doneToday = (done[dayKey(t)]||0) > 0;
-  const next = nextWorkoutNum();
-  let nextName = null;
-  for (let k=1;k<=7;k++){
-    const i = (todayIdx+k)%7;
-    if (days.includes(i)){ nextName = DAY_NAMES_FULL[i]; break; }
+function calcStreak(log) {
+  const days = new Set([...(log.done || []), ...(log.extra || [])]);
+  let streak = 0;
+  const d = new Date();
+  if (!days.has(todayISO())) d.setDate(d.getDate() - 1); // today not done yet doesn't break streak
+  while (days.has(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`)) {
+    streak++;
+    d.setDate(d.getDate() - 1);
   }
-  const y = new Date(t); y.setDate(t.getDate()-1);
-  const missedYesterday = days.includes((todayIdx+6)%7) && !(done[dayKey(y)]||0);
-  let html, go = false;
-  if (doneToday){
-    html = `Done today ✓${nextName ? ` — next: <b>${nextName}</b>` : ""}`;
-  } else if (days.includes(todayIdx)){
-    go = true;
-    html = `${missedYesterday ? "Missed yesterday — never miss twice.<br>" : ""}Today: <b>Workout ${next}</b>`;
-  } else {
-    html = `Rest day${nextName ? ` — next: <b>${nextName}</b> · Workout ${next}` : ""}`;
-  }
-  return `<div class="today-bar ${go ? "tb-go" : ""}" role="status">${html}</div>`;
+  return streak;
 }
-function levelColor(count){
-  if (count <= 0) return "var(--surface-2)";
-  if (count === 1) return "#2f6d3d";
-  if (count === 2) return "#4f9a52";
-  return "#8ed176";
-}
-function renderCalendar(){
-  const done = getDoneMap();
-  const today = new Date();
-  // current week (Mon..Sun)
-  const dow = (today.getDay() + 6) % 7;           // 0 = Monday
-  const monday = new Date(today); monday.setDate(today.getDate() - dow);
-  const dayNames = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
-  const weekCells = dayNames.map((name, i) => {
-    const d = new Date(monday); d.setDate(monday.getDate() + i);
-    const k = dayKey(d);
-    const c = done[k] || 0;
-    const isToday = k === dayKey(today);
-    return `<div class="week-cell ${c>0?`hit lv${Math.min(c,3)}`:""} ${isToday?"today":""}"
-      style="background:${c>0?levelColor(c):"var(--surface-2)"}"
-      role="img" aria-label="${name} ${d.getDate()}: ${c} workout${c===1?"":"s"}">
-      <span class="wc-day">${name}</span>
-      <span class="wc-check">${c>0?"✓":""}</span>
-    </div>`;
-  }).join("");
-  const thisWeekCount = (() => {
-    let n = 0;
-    for (let i = 0; i < 7; i++){
-      const d = new Date(monday); d.setDate(monday.getDate() + i);
-      if (done[dayKey(d)]) n++;
-    }
-    return n;
-  })();
-  // history grid: 12 weeks x 7 days (GitHub style)
-  const cols = [];
-  for (let w = 11; w >= 0; w--){
-    const start = new Date(monday); start.setDate(monday.getDate() - w*7);
-    for (let i = 0; i < 7; i++){
-      const d = new Date(start); d.setDate(start.getDate() + i);
-      const c = done[dayKey(d)] || 0;
-      const future = d > today;
-      cols.push(`<span class="hg-cell" style="background:${future?"transparent":levelColor(c)}" title="${d.toDateString()}: ${c} workout${c===1?"":"s"}"></span>`);
-    }
-  }
-  const streak = computeStreak();
-  const streakHtml = `<div class="streak-line">${ICON.flame} ${streak > 0
-    ? `${streak} week${streak===1?"":"s"} in a row`
-    : (thisWeekCount > 0 ? `${3-thisWeekCount} more this week to start your streak` : "3 sessions this week to start your streak")}</div>`;
+
+/* ================= HELPERS ================= */
+const $ = (sel, el = document) => el.querySelector(sel);
+const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
+const ytUrl = (v) => `https://www.youtube.com/watch?v=${v.slice(3)}`;
+const ytThumb = (v) => `https://i.ytimg.com/vi/${v.slice(3)}/hqdefault.jpg`;
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function vidThumb(ex) {
   return `
-    <div class="cal-section" aria-label="Workout calendar">
-      <div class="cal-head">
-        <span class="section-label" style="margin:0"><span class="sl-text">This week</span></span>
-        <span class="cal-count">${thisWeekCount} of 3 sessions</span>
-      </div>
-      <div class="week-row">${weekCells}</div>
-      <div class="hg-grid" aria-hidden="true">${cols.join("")}</div>
-      <div class="hg-legend"><span>Less</span><span class="lg" style="background:var(--surface-2)"></span><span class="lg" style="background:#2f6d3d"></span><span class="lg" style="background:#4f9a52"></span><span class="lg" style="background:#8ed176"></span><span>More</span></div>
-      ${streakHtml}
-    </div>`;
+    <button class="vid-btn" data-vid="${ex.vid}" aria-label="Watch video: ${esc(ex.name)}">
+      <img src="${ytThumb(ex.vid)}" alt="" loading="lazy" onerror="this.style.display='none'">
+      <span class="play-tag">${ICON.play} WATCH</span>
+      <span class="vid-src">${esc(ex.src || "")}</span>
+    </button>`;
 }
+function openVid(v) {
+  window.open(ytUrl(v), "_blank", "noopener");
+}
+
+/* ================= STATE ================= */
+let view = { screen: "home", phase: null, workout: null };
+let guided = null; // {workout, idx, phase:'exercise'|'rest'|'done', restEnd, timer}
 
 /* ================= HOME ================= */
-function renderHome(){
-  const phase = view.phase;
-  const data = PROGRAM[phase];
-  const nextN = nextWorkoutNum();
-  const daysSel = getDays();
+function renderHome() {
+  const log = store.get();
+  const doneCount = (log.done || []).length;
+  const extraCount = (log.extra || []).length;
+  const streak = calcStreak(log);
+  const totalWorkouts = PROGRAM.phases.reduce((n, p) => n + p.workouts.length, 0);
+  const pct = Math.min(6, doneCount % 7); // week strip: simple 6-slot loop
+
+  const phaseCards = PROGRAM.phases.map((p) => `
+    <button class="card" data-phase="${p.id}">
+      <span class="card-kicker">Phase ${p.id} · ${p.weeks}</span>
+      <h3>${esc(p.tag)}</h3>
+      <p>${esc(p.note)}</p>
+      <div class="card-meta">${p.workouts.map((w) => `<span class="pill">${w.title}</span>`).join("")}</div>
+    </button>`).join("");
+
+  const goalCards = GOALS.map((g) => {
+    const lvl = (store.get().goalLvl || {})[g.id] || 0;
+    const done = lvl > g.levels.length;
+    const curName = done ? "Goal reached ✓" : lvl > 0 ? `Level ${lvl} of ${g.levels.length}` : "Start from zero";
+    return `
+    <button class="card ${done ? "done-card" : ""}" data-goal="${g.id}">
+      <span class="card-kicker">Goal · ${esc(g.tag)}</span>
+      <h3>${esc(g.name)}</h3>
+      <p>${esc(g.desc)}</p>
+      <div class="card-meta"><span class="pill">${esc(curName)}</span><span class="pill">${g.levels.length} levels</span></div>
+    </button>`;
+  }).join("");
+
   app.innerHTML = `
     <div class="wrap">
       <div class="hero">
-        <div class="hero-row">
-          <span class="kicker">The Ultimate Full Body</span>
-          ${textSizeBtn()}
-        </div>
-        <h1 class="big-title">Your<br>Program</h1>
-        <p class="sub">Pick today's workout. Then just lift.</p>
+        <span class="kicker">${esc(PROGRAM.coach)} · full body</span>
+        <h1>Your Program</h1>
+        <p class="sub">Two workouts a week, twelve weeks, one strong body. Everything you need is here — tap a phase and go.</p>
       </div>
-      <div class="phase-switch" role="group" aria-label="Choose phase">
-        ${[1,2].map(p => `<button aria-pressed="${p===phase}" data-phase="${p}">Phase ${p}</button>`).join("")}
+
+      <div class="week-strip">
+        <span class="label">This week</span>
+        <div class="dots">${Array.from({ length: 6 }, (_, i) => `<i class="dot ${i < pct ? "on" : ""}"></i>`).join("")}</div>
+        <span class="label">${pct}/6</span>
       </div>
-      ${renderTodayBar()}
-      ${signRow()}
-      <div class="workout-list">
-        ${data.workouts.map(w => `
-          <button class="workout-card" data-go="workout" data-n="${w.n}">
-            <span class="workout-num">${w.n}</span>
-            <span class="workout-meta">
-              <span class="workout-name">${esc(w.name)}</span><br>
-              <span class="workout-sub">${countExercises(w)} exercises · ${data.weeks}</span>
-            </span>
-            ${w.n === nextN ? '<span class="next-tag">Next up</span>' : ""}
-            ${ICON.chev}
-          </button>`).join("")}
+
+      <div class="chips">
+        <span class="chip">${ICON.flame} Streak <b>${streak}</b> day${streak === 1 ? "" : "s"}</span>
+        <span class="chip">Sessions <b>${doneCount}</b></span>
+        <span class="chip">Extras <b>${extraCount}</b></span>
       </div>
-      <div class="section-label"><span class="sl-text">Extras</span> <small>expert video libraries</small></div>
-      <div class="workout-list">
-        <button class="workout-card extra-card" data-go="extra" data-kind="mobility">
-          <span class="workout-num extra-num">M</span>
-          <span class="workout-meta">
-            <span class="workout-name">Mobility</span><br>
-            <span class="workout-sub">50 expert shorts · before lifting or on rest days</span>
-          </span>
-          ${ICON.chev}
+
+      <h2 class="sec-title">Train <small>pick your phase</small></h2>
+      <div class="grid">${phaseCards}</div>
+
+      <h2 class="sec-title">Goals <small>zero to hero</small></h2>
+      <div class="grid two">${goalCards}</div>
+
+      <h2 class="sec-title">Extras <small>mobility · stretching · add-ons</small></h2>
+      <div class="grid">
+        <button class="card" data-nav="extras">
+          <span class="card-kicker">Guided extras</span>
+          <h3>Extra Work</h3>
+          <p>Short guided blocks for hips, shoulders and posture — picked from the expert library.</p>
         </button>
-        <button class="workout-card extra-card" data-go="extra" data-kind="stretching">
-          <span class="workout-num extra-num">S</span>
-          <span class="workout-meta">
-            <span class="workout-name">Stretching</span><br>
-            <span class="workout-sub">50 expert shorts · after lifting</span>
-          </span>
-          ${ICON.chev}
+        <button class="card" data-nav="library">
+          <span class="card-kicker">100 expert videos</span>
+          <h3>Stretch & Mobility Library</h3>
+          <p>Every move demonstrated by doctors of physical therapy. Filter by body part, tap to watch.</p>
         </button>
       </div>
-      <div class="section-label"><span class="sl-text">Goals</span> <small>zero to hero · pick one skill</small></div>
-      <div class="workout-list">
-        ${GOALS.map(g => {
-          const lvl = (store.get().goalLvl || {})[g.id] || 0;
-          const done = lvl > g.levels.length;
-          return `
-        <button class="workout-card extra-card" data-go="goal" data-goal="${g.id}">
-          <span class="workout-num extra-num">${g.tag}</span>
-          <span class="workout-meta">
-            <span class="workout-name">${esc(g.name)}</span><br>
-            <span class="workout-sub">${done ? "Goal reached ✓" : lvl > 0 ? `Level ${lvl} of ${g.levels.length}` : `${g.levels.length} levels · start from zero`}</span>
-          </span>
-          ${ICON.chev}
-        </button>`; }).join("")}
-      </div>
-      ${renderCalendar()}
-      <div class="days-row" role="group" aria-label="Your training days — pick 3">
-        <span class="days-label">Your days:</span>
-        ${DAY_NAMES.map((n,i) => `<button class="chip ${daysSel.includes(i)?"on":""}" data-day="${i}" aria-pressed="${daysSel.includes(i)}">${n}</button>`).join("")}
-      </div>
-      <div class="note">
-        <strong>When:</strong> 3 workouts a week, with at least 1 rest day in between. Example: Monday, Wednesday, Friday.
-      </div>
-      <p class="gear"><b>You need:</b> dumbbells or kettlebells, bands, towels or sliders, a bench or step, a pull-up bar.</p>
     </div>`;
-  bindTextSize();
-  bindSign();
-  app.querySelectorAll("[data-phase]").forEach(b =>
-    b.addEventListener("click", () => { view.phase = Number(b.dataset.phase); store.set({ phase: view.phase }); renderHome(); }));
-  app.querySelectorAll("[data-day]").forEach(b => b.addEventListener("click", () => {
-    let days = [...getDays()];
-    const i = Number(b.dataset.day);
-    if (days.includes(i)){
-      if (days.length > 1) days = days.filter(d => d !== i);
-    } else {
-      days.push(i);
-      if (days.length > 3) days.shift();   // program = 3 days/week; oldest drops
-    }
-    store.set({ days });
-    renderHome();
-  }));
-  app.querySelectorAll('[data-go="workout"]').forEach(b =>
-    b.addEventListener("click", () => { view = { screen:"workout", phase, n: Number(b.dataset.n) }; renderWorkout(); window.scrollTo(0,0); }));
-  app.querySelectorAll('[data-go="extra"]').forEach(b =>
-    b.addEventListener("click", () => { view = { screen:"extra", phase, kind: b.dataset.kind }; renderExtra(b.dataset.kind); window.scrollTo(0,0); }));
-  app.querySelectorAll('[data-go="goal"]').forEach(b =>
-    b.addEventListener("click", () => { view = { screen:"goal", phase, goal: b.dataset.goal }; renderGoal(b.dataset.goal); window.scrollTo(0,0); }));
+  bindHome();
 }
 
-function countExercises(w){ return w.groups.reduce((a,g)=>a+g.items.length,0); }
-function getWorkout(){ return PROGRAM[view.phase].workouts.find(w=>w.n===view.n); }
+function bindHome() {
+  $$("[data-phase]").forEach((b) => b.addEventListener("click", () => {
+    const phase = PROGRAM.phases.find((p) => p.id === Number(b.dataset.phase));
+    renderPhase(phase);
+  }));
+  $$('[data-nav="extras"]').forEach((b) => b.addEventListener("click", renderExtras));
+  $$('[data-nav="library"]').forEach((b) => b.addEventListener("click", () => renderLibrary("all")));
+  $$('[data-goal]').forEach((b) => b.addEventListener("click", () => renderGoal(b.dataset.goal)));
+}
+
+/* ================= PHASE / WORKOUT LIST ================= */
+function renderPhase(phase) {
+  view = { screen: "phase", phase: phase.id };
+  const log = store.get();
+  const cards = phase.workouts.map((w) => {
+    const times = (log.workouts?.[w.id] || 0);
+    return `
+      <button class="card ${times ? "done-card" : ""}" data-wid="${w.id}">
+        <span class="card-kicker">${w.exercises.length} exercises</span>
+        <h3>${esc(w.title)}</h3>
+        <p>${esc(w.cues)}</p>
+        <div class="card-meta">
+          <span class="pill">~45–60 min</span>
+          ${times ? `<span class="pill">done ${times}×</span>` : ""}
+        </div>
+      </button>`;
+  }).join("");
+
+  app.innerHTML = `
+    <div class="topbar">
+      <button class="back-btn" data-back>${ICON.back} Back</button>
+      <span class="spacer"></span>
+      ${textSizeBtn()}
+    </div>
+    <div class="wrap">
+      <div class="w-head">
+        <span class="kicker">Phase ${phase.id} · ${phase.weeks}</span>
+        <h1>${esc(phase.tag)}</h1>
+        <p class="sub">${esc(phase.note)}</p>
+      </div>
+      <div class="grid">${cards}</div>
+    </div>`;
+  bindTextSize();
+  $("[data-back]").addEventListener("click", () => { view = { screen: "home" }; renderHome(); window.scrollTo(0, 0); });
+  $$("[data-wid]").forEach((b) => b.addEventListener("click", () => {
+    const w = phase.workouts.find((x) => x.id === b.dataset.wid);
+    renderWorkout(w, phase);
+  }));
+  window.scrollTo(0, 0);
+}
 
 /* ================= WORKOUT DETAIL ================= */
-function renderWorkout(){
-  const w = getWorkout();
-  const swaps = store.get().swaps || {};
-  const typeSub = { wu: "easy — don't tire yourself out", main: "alternate A and B", opt: "skip if you're cooked" };
-  const restLabel = { wu: "Rest: 30–60 sec between sets", main: "Rest: 1–2 min between supersets", opt: "Rest: 30–60 sec between sets" };
-
-  app.innerHTML = `
-    <div class="topbar">
-      <button class="back-btn" data-back>${ICON.back} Back</button>
-      ${textSizeBtn()}
-    </div>
-    <div class="wrap">
-      <span class="kicker">${PROGRAM[view.phase].label} · Workout ${w.n}</span>
-      <h1 style="font-size:clamp(40px,11vw,64px);margin:6px 0 4px">${esc(w.name)}</h1>
-      <p class="sub">Before the main lifts, do 1–2 lighter warm-up sets of the same movement.</p>
-      ${w.groups.map(g => `
-        <div class="section-label"><span class="sl-text">${esc(g.label)}</span> <small>${typeSub[g.type]}</small></div>
-        ${g.items.map(raw => {
-          const ex = resolveEx(raw, swaps);
-          return `
-          <div class="ex-row ${raw.badge ? (raw.badge.endsWith("A") ? "sup-a" : "sup-b") : ""}">
-            <div class="ex-head">
-              ${raw.badge ? `<span class="ex-badge">${raw.badge}</span>` : `<span class="ex-badge wu">WU</span>`}
-              <span class="ex-name">${esc(ex.name)}</span>
-            </div>
-            <div class="ex-dose">${esc(ex.dose)}</div>
-            <p class="ex-cue">${esc(ex.cue)}</p>
-            ${vidThumb(ex)}
-            <div class="ex-actions">
-              ${raw.alt ? `<button class="swap-btn" data-swap="${raw.id}">${ICON.swap} ${ex.swapped ? "Back to original" : "Swap exercise"}</button>` : ""}
-            </div>
-          </div>`;
-        }).join("")}
-        <p class="pair-rest">${ICON.timer} ${restLabel[g.type]}</p>
-      `).join("")}
-    </div>
-    <div class="start-bar">
-      <button class="cta" data-start>${ICON.check} Start guided</button>
-    </div>`;
-
-  bindTextSize();
-  $("[data-back]").addEventListener("click", () => { view = { screen:"home", phase: view.phase }; renderHome(); });
-  app.querySelectorAll("[data-swap]").forEach(b => b.addEventListener("click", () => {
-    const s = store.get().swaps || {};
-    s[b.dataset.swap] = !s[b.dataset.swap];
-    store.set({ swaps: s });
-    renderWorkout();
-  }));
-  $("[data-start]").addEventListener("click", () => startGuided(w));
-}
-
-/* ================= EXTRA: MOBILITY & STRETCHING ================= */
-function renderExtra(kind){
-  const sec = EXTRA[kind];
-  app.innerHTML = `
-    <div class="topbar">
-      <button class="back-btn" data-back>${ICON.back} Back</button>
-      ${textSizeBtn()}
-    </div>
-    <div class="wrap">
-      <span class="kicker">${esc(sec.kicker)}</span>
-      <h1 style="font-size:clamp(40px,11vw,64px);margin:6px 0 4px">${esc(sec.title)}</h1>
-      <p class="sub">${esc(sec.blurb)}</p>
-      ${(() => { let n = 0; return sec.groups.map(g => `
-        <div class="section-label"><span class="sl-text">${esc(g.label)}</span></div>
-        ${g.items.map(ex => { n++; return `
-        <div class="ex-row">
-          <div class="ex-head">
-            <span class="ex-badge extra-badge">${sec.tag}${n}</span>
-            <span class="ex-name">${esc(ex.name)}</span>
-          </div>
-          <p class="ex-cue"><span class="ex-muscles">${esc(ex.by)}</span></p>
-          ${vidThumb(ex)}
-        </div>`; }).join("")}`).join(""); })()}
-      <div class="note note-green">
-        <strong>${esc(sec.noteTitle)}</strong> ${esc(sec.note)}
+function renderWorkout(w, phase) {
+  view = { screen: "workout", wid: w.id, phase: phase.id };
+  const rows = w.exercises.map((ex, i) => `
+    <div class="ex-row">
+      <div class="ex-head">
+        <span class="ex-badge">${i + 1}</span>
+        <span class="ex-name">${esc(ex.name)}</span>
       </div>
+      <div class="ex-dose">${esc(ex.dose)}</div>
+      <p class="ex-cue"><b>Cue:</b> ${esc(ex.cue)}</p>
+      <p class="ex-muscles">${esc(ex.muscles)}</p>
+      ${vidThumb(ex)}
+    </div>`).join("");
+
+  app.innerHTML = `
+    <div class="topbar">
+      <button class="back-btn" data-back>${ICON.back} Back</button>
+      <span class="spacer"></span>
+      ${textSizeBtn()}
+    </div>
+    <div class="wrap">
+      <div class="w-head">
+        <span class="kicker">Phase ${phase.id} · ${phase.weeks}</span>
+        <h1>${esc(w.title)}</h1>
+      </div>
+      <div class="w-cues">${esc(w.cues)}</div>
+      ${rows}
+      <button class="big-action" data-start>${ICON.play} START GUIDED WORKOUT</button>
+      <p style="text-align:center;color:var(--muted);font-size:15px;margin-top:10px">Guided mode walks you exercise by exercise with rest timers.</p>
     </div>`;
   bindTextSize();
-  $("[data-back]").addEventListener("click", () => { view = { screen:"home", phase: view.phase }; renderHome(); window.scrollTo(0,0); });
+  $("[data-back]").addEventListener("click", () => renderPhase(PROGRAM.phases.find((p) => p.id === phase.id)));
+  $$("[data-vid]").forEach((b) => b.addEventListener("click", () => openVid(b.dataset.vid)));
+  $("[data-start]").addEventListener("click", () => startGuided(w));
+  window.scrollTo(0, 0);
 }
-
-/* ================= GOALS — ZERO TO HERO FLEXIBILITY SKILLS =================
-   Structure borrowed from the r/flexibility community progressions (splits
-   guides, Starting to Stretch): build tolerance with easy holds, go deeper,
-   add active control, then practice the skill itself. All videos come from
-   the same certified-expert pool as the libraries above. */
-const GOALS = [
-  { id:"front-split", tag:"FS", name:"Full Split",
-    desc:"One leg forward, one leg back, hips on the floor.",
-    how:"Do your level's routine 3 times a week, about 15 minutes. When the \"move up\" line feels true, start the next level.",
-    levels:[
-      { name:"Wake up the hips", weeks:"weeks 1–3", items:[
-        { name:"Half Kneeling Hip Flexor Stretch", dose:"3 holds × 30 sec each leg", vid:"https://youtube.com/watch?v=vIDzsqJiAIo" },
-        { name:"Hamstring Stretch + Strap (lying)", dose:"3 holds × 30 sec each leg", vid:"https://youtube.com/watch?v=Il1L75v6gq0" },
-        { name:"Quad Stretch (lying on side)", dose:"2 holds × 30 sec each leg", vid:"https://youtube.com/watch?v=uRRwljV-Nlk" },
-      ], up:"Move up when 30 seconds feels easy and nothing pulls or hurts." },
-      { name:"Go deeper", weeks:"weeks 4–6", items:[
-        { name:"Dynamic Half Kneeling", dose:"10 slow rocks, then 30-sec hold — 3× each leg", vid:"https://youtube.com/watch?v=_HrlhENbT0w" },
-        { name:"Hamstring Stretch (sitting)", dose:"3 holds × 45 sec each leg", vid:"https://youtube.com/watch?v=wr_8aak4Wbc" },
-        { name:"Pigeon Stretch", dose:"2 holds × 45 sec each side", vid:"https://youtube.com/watch?v=op-eDU9eNqM" },
-      ], up:"Move up when your back knee slides further behind you than on day one." },
-      { name:"Own the range", weeks:"weeks 7–10", items:[
-        { name:"Standing Assisted Hip Flexion", dose:"3 × 10 slow lifts each leg", vid:"https://youtube.com/watch?v=I6l3oOE-zrk" },
-        { name:"Straight Leg Raise", dose:"3 × 10 slow lifts each leg", vid:"https://youtube.com/watch?v=Ka19yzAlIGY" },
-        { name:"Half Kneeling Sidebend + Rotation", dose:"3 holds × 30 sec each side", vid:"https://youtube.com/watch?v=CkeaVh1sOjI" },
-      ], up:"Move up when you can lift your straight leg high without bending the knee." },
-      { name:"The split", weeks:"week 11 and on", items:[
-        { name:"Dynamic Half Kneeling, Extension", dose:"3 holds × 45 sec each leg", vid:"https://youtube.com/watch?v=NvL0Q7FqhoY" },
-        { name:"Supported split practice", dose:"Hands on 2 chairs, slide down gently, hold 20–30 sec — 3×" },
-        { name:"Hamstring Stretch + Strap (lying)", dose:"2 holds × 45 sec each leg", vid:"https://youtube.com/watch?v=Il1L75v6gq0" },
-      ], up:"Goal reached when your hips touch the floor. Keep this routine weekly to keep it." },
-    ]},
-  { id:"side-split", tag:"SS", name:"Open-Leg Split",
-    desc:"Legs out to the sides, sitting flat on the floor.",
-    how:"Do your level's routine 3 times a week, about 15 minutes. Go slow — inner thighs need patience.",
-    levels:[
-      { name:"Open the groin", weeks:"weeks 1–3", items:[
-        { name:"Adductor Rock Back", dose:"3 × 10 slow rocks each side", vid:"https://youtube.com/watch?v=1sSnSh-yKJU" },
-        { name:"Figure 4 Stretch", dose:"3 holds × 30 sec each side", vid:"https://youtube.com/watch?v=-g0nuyTHMrI" },
-        { name:"IT Band Stretch (standing)", dose:"3 holds × 30 sec each side", vid:"https://youtube.com/watch?v=wzDoSQ8-GWY" },
-      ], up:"Move up when the rock back feels loose and easy." },
-      { name:"Longer holds", weeks:"weeks 4–7", items:[
-        { name:"Adductor Rock Back Stretch", dose:"3 holds × 45 sec each side", vid:"https://youtube.com/watch?v=EfoutrDC5tY" },
-        { name:"Pigeon Stretch", dose:"2 holds × 45 sec each side", vid:"https://youtube.com/watch?v=op-eDU9eNqM" },
-        { name:"Knee-to-Opposite-Shoulder", dose:"2 holds × 30 sec each side", vid:"https://youtube.com/watch?v=ntUXh7qiyr0" },
-      ], up:"Move up when you can sit in a wide leg position without your back rounding hard." },
-      { name:"The wide split", weeks:"week 8 and on", items:[
-        { name:"Loosen stiff hips", dose:"Follow along — 1 round", vid:"https://youtube.com/shorts/yPvvMvOHal4" },
-        { name:"Supported wide split practice", dose:"Legs wide, hands on the floor or a chair in front, sink gently, hold 20–30 sec — 3×" },
-        { name:"Adductor Rock Back Stretch", dose:"2 holds × 60 sec each side", vid:"https://youtube.com/watch?v=EfoutrDC5tY" },
-      ], up:"Goal reached when you sit flat in the wide split. Keep it weekly to keep it." },
-    ]},
-  { id:"toe-touch", tag:"TT", name:"Touch Your Toes",
-    desc:"Standing, legs straight, fingers to the floor.",
-    how:"Do your level's routine 3 times a week, about 10–15 minutes. Never bounce into pain — slow and breathing.",
-    levels:[
-      { name:"Unlock your back", weeks:"weeks 1–2", items:[
-        { name:"Double Knee to Chest", dose:"3 holds × 30 sec", vid:"https://youtube.com/watch?v=5R7eWaNWO3U" },
-        { name:"Child's Pose + Sidebend", dose:"3 holds × 30 sec each side", vid:"https://youtube.com/watch?v=2FMOcD_jY5A" },
-        { name:"Calf Stretch + Strap (sitting)", dose:"3 holds × 30 sec each leg", vid:"https://youtube.com/watch?v=6ifswsHkwlA" },
-      ], up:"Move up when your lower back feels warm and loose after these." },
-      { name:"The back of the legs", weeks:"weeks 3–5", items:[
-        { name:"Hamstring Stretch (sitting)", dose:"3 holds × 45 sec each leg", vid:"https://youtube.com/watch?v=wr_8aak4Wbc" },
-        { name:"Hamstring Stretch + Strap (lying)", dose:"3 holds × 45 sec each leg", vid:"https://youtube.com/watch?v=Il1L75v6gq0" },
-        { name:"Seated Spinal Flexion + Ball", dose:"3 holds × 30 sec", vid:"https://youtube.com/watch?v=Dj1QWmZj1Sc" },
-      ], up:"Move up when you can reach past your knees easily, back relaxed." },
-      { name:"Stand and reach", weeks:"weeks 6–8", items:[
-        { name:"Hamstring stretch", dose:"Follow along — 1 round", vid:"https://youtube.com/shorts/01kXO_0cxxo" },
-        { name:"Inchworm", dose:"3 × 5 slow walkouts", vid:"https://youtube.com/watch?v=a38ewEsSqGY" },
-        { name:"Sit and Reach", dose:"5 tries, 10-sec hold each", vid:"https://youtube.com/watch?v=CzWhgLBEqXE" },
-      ], up:"Move up when your fingertips pass your ankles." },
-      { name:"The toe touch", weeks:"week 9 and on", items:[
-        { name:"Standing toe touch practice", dose:"Stand tall, roll down slowly, hang easy 20 sec — 5×" },
-        { name:"Inchworm", dose:"2 × 5 slow walkouts", vid:"https://youtube.com/watch?v=a38ewEsSqGY" },
-        { name:"Sit and Reach", dose:"3 tries, 20-sec hold each", vid:"https://youtube.com/watch?v=CzWhgLBEqXE" },
-      ], up:"Goal reached when your fingers touch the floor, legs straight. Keep it weekly to keep it." },
-    ]},
-  { id:"deep-squat", tag:"DS", name:"Deep Squat",
-    desc:"Sit all the way down, heels on the floor, relaxed.",
-    how:"Do your level's routine 3 times a week, about 10 minutes. This one helps every leg exercise in your program too.",
-    levels:[
-      { name:"Ankles first", weeks:"weeks 1–2", items:[
-        { name:"Knee-to-Wall (standing)", dose:"3 × 10 slow each side", vid:"https://youtube.com/watch?v=KmiPXKmoUbs" },
-        { name:"Calf Stretch (knee bent)", dose:"3 holds × 30 sec each leg", vid:"https://youtube.com/watch?v=0dKsDOnCcy4" },
-      ], up:"Move up when your knee gets closer to the wall without the heel lifting." },
-      { name:"Open the hips", weeks:"weeks 3–5", items:[
-        { name:"90/90 Hip Transitions", dose:"3 × 8 slow each way", vid:"https://youtube.com/watch?v=Y-L0s5uSQ-E" },
-        { name:"Quadruped Rock Back", dose:"3 × 10 slow", vid:"https://youtube.com/watch?v=Quw9DaEOoa8" },
-        { name:"Knee-to-Wall (half kneeling)", dose:"3 × 10 slow each side", vid:"https://youtube.com/watch?v=Y2bimE51myU" },
-      ], up:"Move up when you can rock back without your lower back tucking hard." },
-      { name:"Sit deep", weeks:"weeks 6–8", items:[
-        { name:"Adductor Rock Back", dose:"3 × 10 slow each side", vid:"https://youtube.com/watch?v=1sSnSh-yKJU" },
-        { name:"Supported deep squat", dose:"Hold a doorframe or pole, sit all the way down, 3 × 30 sec" },
-        { name:"Loosen stiff hips", dose:"Follow along — 1 round", vid:"https://youtube.com/shorts/yPvvMvOHal4" },
-      ], up:"Move up when 30 seconds in the supported squat feels comfortable." },
-      { name:"The deep squat", weeks:"week 9 and on", items:[
-        { name:"Deep squat practice", dose:"No support, sit all the way down, heels down, 3 × 30–60 sec" },
-        { name:"90/90 Hip Transitions", dose:"2 × 8 slow each way", vid:"https://youtube.com/watch?v=Y-L0s5uSQ-E" },
-      ], up:"Goal reached when you sit deep, heels down, for a full minute. Use it daily to keep it." },
-    ]},
-];
 
 /* ================= GOAL DETAIL ================= */
 function renderGoal(id){
@@ -706,9 +605,9 @@ function renderGoal(id){
     </div>
     <div class="wrap">
       <span class="kicker">Goal · zero to hero</span>
-      <h1 style="font-size:clamp(40px,11vw,64px);margin:6px 0 4px">${esc(g.name)}</h1>
-      <p class="sub">${esc(g.desc)}</p>
-      <div class="note note-green" style="margin-bottom:20px">
+      <h1 style="font-family:var(--font-display);font-size:clamp(40px,11vw,64px);line-height:.95;margin:6px 0 4px">${esc(g.name)}</h1>
+      <p class="sub" style="color:var(--text-soft);font-size:18px">${esc(g.desc)}</p>
+      <div class="note note-green" style="margin:16px 0 20px">
         <strong>How it works.</strong> ${esc(g.how)}
       </div>
       ${g.levels.map((l,i) => {
@@ -738,13 +637,10 @@ function renderGoal(id){
             : `<button class="ghost-btn" data-lvl="${n}">${isDone ? "Move back to this level" : "Start at this level"}</button>`}
         </div>`;
       }).join("")}
-      ${done ? `
-      <div class="note note-green">
-        <strong>Goal reached.</strong> Do the last level once a week to keep what you built.
-      </div>` : ""}
+      ${done ? `<div class="note note-green"><strong>Goal reached.</strong> Do the last level once a week to keep what you built.</div>` : ""}
     </div>`;
   bindTextSize();
-  $("[data-back]").addEventListener("click", () => { view = { screen:"home", phase: view.phase }; renderHome(); window.scrollTo(0,0); });
+  $("[data-back]").addEventListener("click", () => { view = { screen: "home" }; renderHome(); window.scrollTo(0,0); });
   app.querySelectorAll("[data-lvl]").forEach(b => b.addEventListener("click", () => {
     const lv = store.get().goalLvl || {};
     lv[id] = Number(b.dataset.lvl);
@@ -753,207 +649,337 @@ function renderGoal(id){
     renderGoal(id);
     window.scrollTo(0,0);
   }));
-}
-
-/* ================= GUIDED MODE ================= */
-function parseSets(dose){
-  const m = dose.match(/(\d)\s*[–-]\s*(\d)\s*sets/) || dose.match(/(\d)\s*sets/);
-  if (!m) return 2;
-  return Math.max(1, Math.min(Number(m[1]), 4));
-}
-
-function buildSteps(w){
-  const swaps = store.get().swaps || {};
-  const steps = [];
-  for (const g of w.groups){
-    const items = g.items.map(raw => resolveEx(raw, swaps));
-    const rest = REST[g.type];
-    // superset rounds: A + B back-to-back, rest only AFTER the pair (as per program)
-    const sets = Math.max(...items.map(e => parseSets(e.dose)));
-    for (let s = 1; s <= sets; s++){
-      steps.push({ pair: items, setNum: s, setTotal: sets, rest, group: g.label });
-    }
-  }
-  return steps;
-}
-
-function startGuided(w){
-  guided = { steps: buildSteps(w), idx: 0, timerId: null };
-  requestWakeLock();
-  renderGuidedStep();
   window.scrollTo(0,0);
 }
 
-async function requestWakeLock(){
-  try { wakeLock = await navigator.wakeLock?.request("screen"); } catch { wakeLock = null; }
+/* ================= GUIDED MODE ================= */
+function startGuided(w) {
+  guided = { workout: w, idx: 0, phase: "exercise", restLeft: 0, timer: null };
+  document.body.style.overflow = "hidden";
+  renderGuided();
+}
+function stopTimer() {
+  if (guided?.timer) { clearInterval(guided.timer); guided.timer = null; }
+}
+function endGuided(completed) {
+  stopTimer();
+  document.body.style.overflow = "";
+  if (completed) {
+    const log = store.get();
+    const wk = { ...(log.workouts || {}) };
+    wk[guided.workout.id] = (wk[guided.workout.id] || 0) + 1;
+    const done = new Set(log.done || []);
+    done.add(todayISO());
+    store.set({ workouts: wk, done: [...done] });
+    renderCelebration();
+    return;
+  }
+  const w = guided.workout;
+  guided = null;
+  const phase = PROGRAM.phases.find((p) => p.workouts.some((x) => x.id === w.id));
+  renderWorkout(w, phase);
+}
+function renderGuided() {
+  const { workout: w, idx, phase } = guided;
+  const ex = w.exercises[idx];
+  const total = w.exercises.length;
+
+  if (phase === "rest") {
+    const next = w.exercises[idx + 1];
+    app.innerHTML = `
+      <div class="guided">
+        <div class="guided-inner">
+          <p class="rest-label">Rest</p>
+          <div class="rest-timer" id="rest-num">${guided.restLeft}</div>
+          <div class="rest-controls">
+            <button class="rest-chip" data-adj="-15">−15</button>
+            <button class="rest-chip" data-adj="15">+15</button>
+            <button class="rest-chip" data-skip>Skip</button>
+          </div>
+          ${next ? `<p class="rest-next">Next: <b>${esc(next.name)}</b> · ${esc(next.dose)}</p>` : `<p class="rest-next"><b>Last rest — almost done.</b></p>`}
+        </div>
+        <div class="g-footer"><div class="g-footer-in">
+          <button class="done-btn rest-state" data-rest-done>I'm ready</button>
+          <button class="ghost-btn" data-quit>End workout</button>
+        </div></div>
+      </div>`;
+    const numEl = $("#rest-num");
+    guided.timer = setInterval(() => {
+      guided.restLeft--;
+      if (guided.restLeft <= 0) { nextExercise(); return; }
+      if (numEl) numEl.textContent = guided.restLeft;
+    }, 1000);
+    $$("[data-adj]").forEach((b) => b.addEventListener("click", () => {
+      guided.restLeft = Math.max(5, guided.restLeft + Number(b.dataset.adj));
+      if (numEl) numEl.textContent = guided.restLeft;
+    }));
+    $("[data-skip]").addEventListener("click", nextExercise);
+    $("[data-rest-done]").addEventListener("click", nextExercise);
+    $("[data-quit]").addEventListener("click", () => endGuided(false));
+    return;
+  }
+
+  app.innerHTML = `
+    <div class="guided">
+      <div class="guided-inner">
+        <p class="g-kicker">${esc(w.title)} · ${idx + 1} / ${total}</p>
+        <h1 class="g-name">${esc(ex.name)}</h1>
+        <p class="g-dose">${esc(ex.dose)}</p>
+        <p class="g-cue"><b>Cue:</b> ${esc(ex.cue)}</p>
+        <div class="g-media">
+          <a href="${ytUrl(ex.vid)}" target="_blank" rel="noopener">
+            <img src="${ytThumb(ex.vid)}" alt="" onerror="this.style.display='none'">
+            <span class="play-tag">${ICON.play} WATCH FORM</span>
+          </a>
+        </div>
+        <div class="g-progress">${w.exercises.map((_, i) => `<i class="${i <= idx ? "on" : ""}"></i>`).join("")}</div>
+      </div>
+      <div class="g-footer"><div class="g-footer-in">
+        <button class="done-btn" data-done>Done — rest ${ex.rest}s</button>
+        <div class="g-row">
+          <button class="ghost-btn" data-prev ${idx === 0 ? "disabled style='opacity:.4'" : ""}>← Previous</button>
+          <button class="ghost-btn" data-quit>End workout</button>
+        </div>
+      </div></div>
+    </div>`;
+  $("[data-done]").addEventListener("click", () => {
+    navigator.vibrate?.(30);
+    if (idx === w.exercises.length - 1) { endGuided(true); return; }
+    guided.phase = "rest";
+    guided.restLeft = ex.rest;
+    renderGuided();
+  });
+  $("[data-prev]").addEventListener("click", () => {
+    if (guided.idx > 0) { guided.idx--; guided.phase = "exercise"; renderGuided(); }
+  });
+  $("[data-quit]").addEventListener("click", () => endGuided(false));
+}
+function nextExercise() {
+  stopTimer();
+  guided.idx++;
+  guided.phase = "exercise";
+  if (guided.idx >= guided.workout.exercises.length) { endGuided(true); return; }
+  navigator.vibrate?.([30, 60, 30]);
+  renderGuided();
 }
 
-function renderGuidedStep(){
-  const st = guided.steps[guided.idx];
-  const total = guided.steps.length;
-  const exBlock = (ex, i) => `
-    <div class="g-ex">
-      <div class="g-ex-head">
-        ${ex.badge ? `<span class="ex-badge ${i===0?'on':''}">${ex.badge}</span>` : `<span class="ex-badge wu on">WU</span>`}
-        <span class="g-ex-name">${esc(ex.name)}</span>
-      </div>
-      <p class="g-ex-dose">${esc(ex.dose)}</p>
-      ${vidThumb(ex, true)}
-    </div>`;
-  const body = st.pair.length === 2
-    ? `${exBlock(st.pair[0],0)}<div class="g-then">then</div>${exBlock(st.pair[1],1)}`
-    : exBlock(st.pair[0],0);
+function renderCelebration() {
+  const log = store.get();
+  const streak = calcStreak(log);
   app.innerHTML = `
-    <div class="wrap guided">
-      <div class="guided-top">
-        <div class="topbar" style="position:static;padding:0 0 4px;background:none">
-          <button class="back-btn" data-quit>${ICON.back} Exit</button>
-          ${textSizeBtn()}
-        </div>
-        <div class="progress-rail" aria-hidden="true">
-          ${guided.steps.map((_,i)=>`<span class="${i<=guided.idx?'done':''}"></span>`).join("")}
-        </div>
+    <div class="wrap">
+      <div class="celebrate">
+        <div class="big">Workout<br>Complete</div>
+        <p>Logged for today. Recovery is part of the program — eat, sleep, walk.</p>
+        <div class="streak-flame">${ICON.flame} Streak <b>${streak}</b> day${streak === 1 ? "" : "s"}</div>
       </div>
-      <div class="guided-mid">
-        <span class="g-kicker">${esc(st.group)}${st.setTotal > 1 ? ` · Round ${st.setNum} of ${st.setTotal}` : ""}</span>
-        ${body}
-      </div>
-      <div class="guided-actions">
-        <button class="done-btn" data-done>${ICON.check} Done — rest</button>
-      </div>
+      <button class="big-action" data-home>Back to home</button>
+      <button class="big-action alt" data-cal>See my calendar</button>
+    </div>`;
+  guided = null;
+  $("[data-home]").addEventListener("click", () => { view = { screen: "home" }; renderHome(); window.scrollTo(0, 0); });
+  $("[data-cal]").addEventListener("click", renderCalendar);
+  window.scrollTo(0, 0);
+}
+
+/* ================= EXTRAS ================= */
+const EXTRAS = [
+  { title: "Daily Hip Reset", time: "8 min", items: ["90/90 Hip Switches", "Frog Stretch Rocks", "Couch Stretch"] },
+  { title: "Desk Body Rescue", time: "7 min", items: ["Open Book Rotations", "Doorway Chest Stretch", "Chin Tuck"] },
+  { title: "Post-Workout Stretch", time: "10 min", items: ["Kneeling Hip Flexor Stretch", "Supine Hamstring Stretch (strap)", "Figure-4 Stretch", "Child's Pose"] },
+  { title: "Shoulder Care", time: "6 min", items: ["Band Pull-Apart", "Wall Slides", "Sleeper Stretch"] },
+];
+function renderExtras() {
+  const blocks = EXTRAS.map((b) => {
+    const items = b.items.map((name) => {
+      const ex = PROGRAM.library.find((x) => x.name === name);
+      if (!ex) return "";
+      return `
+        <div class="ex-row">
+          <div class="ex-head">
+            <span class="ex-badge extra-badge">${ex.area.slice(0, 2).toUpperCase()}</span>
+            <span class="ex-name">${esc(ex.name)}</span>
+          </div>
+          <div class="ex-dose">${esc(ex.dose)}</div>
+          ${vidThumb(ex)}
+        </div>`;
+    }).join("");
+    return `
+      <div class="extra-block">
+        <div class="phase-head"><h2>${esc(b.title)}</h2><span class="phase-tag">${b.time}</span></div>
+        ${items}
+      </div>`;
+  }).join("");
+
+  app.innerHTML = `
+    <div class="topbar">
+      <button class="back-btn" data-back>${ICON.back} Back</button>
+      <span class="spacer"></span>
+      ${textSizeBtn()}
     </div>
-    <span class="sr-only" aria-live="polite">${esc(st.group)}, round ${st.setNum} of ${st.setTotal}: ${st.pair.map(e=>esc(e.name)).join(", then ")}</span>`;
+    <div class="wrap">
+      <div class="w-head">
+        <span class="kicker">Extras</span>
+        <h1>Extra Work</h1>
+        <p class="sub">Short guided blocks. Do one after a workout or on rest days.</p>
+      </div>
+      ${blocks}
+      <button class="big-action alt" data-lib>Browse full library (100 videos)</button>
+    </div>`;
   bindTextSize();
-  $("[data-quit]").addEventListener("click", quitGuided);
-  $("[data-done]").addEventListener("click", () => {
-    if (guided.idx === guided.steps.length - 1){ finishWorkout(); return; }
-    startRest(st);
+  $("[data-back]").addEventListener("click", () => { view = { screen: "home" }; renderHome(); window.scrollTo(0, 0); });
+  $$("[data-vid]").forEach((b) => b.addEventListener("click", () => openVid(b.dataset.vid)));
+  $("[data-lib]").addEventListener("click", () => renderLibrary("all"));
+  window.scrollTo(0, 0);
+}
+
+/* ================= LIBRARY ================= */
+const LIB_FILTERS = ["all", "stretch", "mobility", "Hips", "Shoulders", "Back", "Hamstrings", "Neck", "Ankles", "Wrists"];
+function renderLibrary(filter) {
+  const items = PROGRAM.library.filter((x) =>
+    filter === "all" ? true : filter === "stretch" || filter === "mobility" ? x.cat === filter : x.area === filter
+  );
+  const chips = LIB_FILTERS.map((f) =>
+    `<button class="lib-chip ${f === filter ? "on" : ""}" data-filter="${f}">${f === "all" ? "All" : f === "stretch" ? "Stretch" : f === "mobility" ? "Mobility" : f}</button>`
+  ).join("");
+  const rows = items.map((x) => `
+    <button class="lib-item" data-vid="${x.vid}">
+      <img src="${ytThumb(x.vid)}" alt="" loading="lazy" onerror="this.style.display='none'">
+      <span>
+        <span class="li-name">${esc(x.name)}</span>
+        <span class="li-meta" style="display:block">${esc(x.area)} · ${esc(x.cat === "stretch" ? "Stretch" : "Mobility")} · ${esc(x.dose)}</span>
+        <span class="li-src" style="display:block">${esc(x.src)}</span>
+      </span>
+    </button>`).join("");
+
+  app.innerHTML = `
+    <div class="topbar">
+      <button class="back-btn" data-back>${ICON.back} Back</button>
+      <span class="spacer"></span>
+      ${textSizeBtn()}
+    </div>
+    <div class="wrap">
+      <div class="w-head">
+        <span class="kicker">Stretch & Mobility</span>
+        <h1>Video Library</h1>
+        <p class="sub">Every move demonstrated by doctors of physical therapy.</p>
+      </div>
+      <div class="lib-filters">${chips}</div>
+      <p class="lib-count">${items.length} videos</p>
+      ${rows}
+    </div>`;
+  bindTextSize();
+  $("[data-back]").addEventListener("click", () => { view = { screen: "home" }; renderHome(); window.scrollTo(0, 0); });
+  $$("[data-filter]").forEach((b) => b.addEventListener("click", () => renderLibrary(b.dataset.filter)));
+  $$("[data-vid]").forEach((b) => b.addEventListener("click", () => openVid(b.dataset.vid)));
+  window.scrollTo(0, 0);
+}
+
+/* ================= CALENDAR ================= */
+let calCursor = new Date();
+function renderCalendar() {
+  const log = store.get();
+  const done = new Set(log.done || []);
+  const extra = new Set(log.extra || []);
+  const streak = calcStreak(log);
+
+  const y = calCursor.getFullYear(), m = calCursor.getMonth();
+  const monthName = calCursor.toLocaleString("en", { month: "long" });
+  const first = new Date(y, m, 1);
+  const startDow = (first.getDay() + 6) % 7; // Monday start
+  const daysInMonth = new Date(y, m + 1, 0).getDate();
+  const today = todayISO();
+
+  let cells = "";
+  ["M", "T", "W", "T", "F", "S", "S"].forEach((d) => (cells += `<span class="cal-dow">${d}</span>`));
+  for (let i = 0; i < startDow; i++) cells += `<span></span>`;
+  for (let d = 1; d <= daysInMonth; d++) {
+    const iso = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    const isDone = done.has(iso), isExtra = extra.has(iso);
+    const cls = isDone && isExtra ? "both" : isDone ? "hit" : isExtra ? "extra" : iso === today ? "today" : "";
+    cells += `<div class="cal-cell ${cls}"><span class="day">${d}</span></div>`;
+  }
+
+  const thisMonthDone = [...done].filter((iso) => iso.startsWith(`${y}-${String(m + 1).padStart(2, "0")}`)).length;
+
+  app.innerHTML = `
+    <div class="wrap">
+      <div class="w-head" style="padding-top:14px">
+        <span class="kicker">Consistency</span>
+        <h1>My Calendar</h1>
+        <p class="sub">Every session you log lands here. Watch the streak grow.</p>
+      </div>
+      <div class="cal-summary">
+        <div class="cal-stat"><b>${streak}</b><span>day streak</span></div>
+        <div class="cal-stat"><b>${thisMonthDone}</b><span>this month</span></div>
+        <div class="cal-stat"><b>${done.size}</b><span>total</span></div>
+      </div>
+      <div class="month-nav">
+        <button data-prev aria-label="Previous month">‹</button>
+        <h2>${monthName} ${y}</h2>
+        <button data-next aria-label="Next month">›</button>
+      </div>
+      <div class="cal-grid">${cells}</div>
+      <div class="cal-legend">
+        <span class="l1"><i></i>Workout done</span>
+        <span class="l2"><i></i>Extra / stretch</span>
+      </div>
+      <button class="big-action alt" data-extra-today style="margin-top:6px">Log a stretch session for today</button>
+    </div>`;
+  $("[data-prev]").addEventListener("click", () => { calCursor = new Date(y, m - 1, 1); renderCalendar(); });
+  $("[data-next]").addEventListener("click", () => { calCursor = new Date(y, m + 1, 1); renderCalendar(); });
+  $("[data-extra-today]").addEventListener("click", () => {
+    const log2 = store.get();
+    const ex = new Set(log2.extra || []);
+    ex.add(todayISO());
+    store.set({ extra: [...ex] });
+    navigator.vibrate?.(30);
+    renderCalendar();
+  });
+  window.scrollTo(0, 0);
+}
+
+/* ================= TEXT SIZE ================= */
+function textSizeBtn() {
+  const on = document.documentElement.classList.contains("big-text");
+  return `<button class="textsize-btn" aria-pressed="${on}" data-textsize title="Bigger text">A${on ? "−" : "+"}</button>`;
+}
+function bindTextSize() {
+  const b = $("[data-textsize]");
+  if (!b) return;
+  b.addEventListener("click", () => {
+    const on = document.documentElement.classList.toggle("big-text");
+    store.set({ bigText: on });
+    b.setAttribute("aria-pressed", on);
+    b.textContent = `A${on ? "−" : "+"}`;
   });
 }
 
-function startRest(st){
-  const next = guided.steps[guided.idx+1];
-  const sameAgain = next.group === st.group;
-  guided.restTotal = st.rest[0];
-  guided.restLeft = st.rest[0];
-  renderRest(next, sameAgain, st.rest);
-  clearInterval(guided.timerId);
-  guided.timerId = setInterval(() => {
-    guided.restLeft--;
-    if (guided.restLeft <= 0){
-      clearInterval(guided.timerId);
-      navigator.vibrate?.([120, 80, 120]);
-      guided.idx++;
-      renderGuidedStep();
-      window.scrollTo(0,0);
-    } else {
-      updateRestRing();
-    }
-  }, 1000);
-}
-
-function renderRest(next, sameAgain, options){
-  const nextNames = next.pair.map(e=>e.name).join(" + ");
-  const nextLine = sameAgain
-    ? `Same again${next.setTotal>1 ? ` — round ${next.setNum} of ${next.setTotal}` : ""}`
-    : `Next: <b>${esc(next.group)}</b> — ${esc(nextNames)}`;
-  const fmtOpt = (s) => s >= 120 ? "2 min" : s >= 60 ? "1 min" : `${s} sec`;
-  app.innerHTML = `
-    <div class="wrap guided">
-      <div class="rest-wrap">
-        <span class="rest-label">Rest</span>
-        <div class="ring" role="timer" aria-label="Rest time remaining">
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <circle class="track" cx="50" cy="50" r="45" fill="none" stroke-width="6"/>
-            <circle class="bar" cx="50" cy="50" r="45" fill="none" stroke-width="6"
-              stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="0"/>
-          </svg>
-          <span class="ring-time" id="restTime">${guided.restLeft}</span>
-        </div>
-        <div class="rest-options" role="group" aria-label="Rest duration">
-          ${options.map((s,i) => `<button class="rest-opt ${guided.restTotal===s?'on':''}" data-rest="${s}" aria-pressed="${guided.restTotal===s}">${fmtOpt(s)}</button>`).join("")}
-        </div>
-        <p class="rest-next">${nextLine}</p>
-      </div>
-      <div class="guided-actions">
-        <button class="done-btn" data-next-now>Keep going</button>
-        <button class="ghost-btn" data-skip>Skip rest</button>
-      </div>
+/* ================= TAB BAR ================= */
+function renderTabbar() {
+  const el = document.createElement("nav");
+  el.className = "tabbar";
+  el.innerHTML = `
+    <div class="tabbar-in">
+      <button class="tab" data-tab="home">${ICON.dumbbell}Train</button>
+      <button class="tab" data-tab="goals">${ICON.target}Goals</button>
+      <button class="tab" data-tab="calendar">${ICON.calendar}Calendar</button>
+      <button class="tab" data-tab="library">${ICON.book}Library</button>
     </div>`;
-  app.querySelectorAll("[data-rest]").forEach(b => b.addEventListener("click", () => {
-    guided.restTotal = Number(b.dataset.rest);
-    guided.restLeft = guided.restTotal;
-    app.querySelectorAll("[data-rest]").forEach(x => {
-      const on = Number(x.dataset.rest) === guided.restTotal;
-      x.classList.toggle("on", on);
-      x.setAttribute("aria-pressed", String(on));
-    });
-    updateRestRing();
+  document.body.appendChild(el);
+  $$(".tab", el).forEach((b) => b.addEventListener("click", () => {
+    stopTimer(); guided = null; document.body.style.overflow = "";
+    const t = b.dataset.tab;
+    if (t === "home") { view = { screen: "home" }; renderHome(); }
+    if (t === "goals") renderGoal(GOALS[0].id);
+    if (t === "calendar") renderCalendar();
+    if (t === "library") renderLibrary("all");
+    window.scrollTo(0, 0);
   }));
-  const advance = () => { clearInterval(guided.timerId); guided.idx++; renderGuidedStep(); window.scrollTo(0,0); };
-  $("[data-skip]").addEventListener("click", advance);
-  $("[data-next-now]").addEventListener("click", advance);
 }
 
-function updateRestRing(){
-  const t = $("#restTime");
-  if (!t) return;
-  t.textContent = guided.restLeft;
-  const bar = app.querySelector(".ring .bar");
-  const frac = guided.restTotal > 0 ? guided.restLeft / guided.restTotal : 0;
-  bar.style.strokeDashoffset = String(282.7 * (1 - frac));
-}
-
-function finishWorkout(){
-  clearInterval(guided?.timerId);
-  navigator.vibrate?.([200, 100, 200]);
-  const w = getWorkout();
-  const done = getDoneMap();
-  done[dayKey(new Date())] = (done[dayKey(new Date())] || 0) + 1;
-  store.set({ done });
-  store.set({ totalWorkouts: (store.get().totalWorkouts || 0) + 1, lastWorkout: w.n });
-  // immediate reward (Atomic Habits law 4): show progress the second they finish
-  const wc = weekCount(0), streak = computeStreak();
-  const reward = wc >= 3
-    ? `Week complete ✓${streak > 1 ? ` — ${streak} weeks in a row` : ""}`
-    : `${wc} of 3 this week — keep going`;
-  releaseWakeLock();
-  app.innerHTML = `
-    <div class="wrap guided">
-      <div class="finish-wrap">
-        <div class="finish-mark"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5" stroke="#7fbf6b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <span class="kicker">Workout ${w.n} · ${esc(w.name)}</span>
-        <h1>Done.</h1>
-        <p class="sub">Now rest. Next workout in at least one day.</p>
-        <p class="fin-week">${reward}</p>
-      </div>
-      <div class="guided-actions">
-        <button class="done-btn" data-home>Back to program</button>
-      </div>
-    </div>`;
-  $("[data-home]").addEventListener("click", () => { guided=null; view={screen:"home",phase:view.phase}; renderHome(); });
-}
-
-function quitGuided(){
-  clearInterval(guided?.timerId);
-  guided = null;
-  releaseWakeLock();
-  renderWorkout();
-}
-
-async function releaseWakeLock(){
-  try { await wakeLock?.release(); } catch {}
-  wakeLock = null;
-}
-
-document.addEventListener("click", (e) => {
-  const btn = e.target.closest("[data-play]");
-  if (btn) hydrateVideo(btn);
-});
-
-document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible" && guided) requestWakeLock();
-});
-
-applyTextSize();
+/* ================= BOOT ================= */
+const app = $("#app");
+if (store.get().bigText) document.documentElement.classList.add("big-text");
+renderTabbar();
 renderHome();
